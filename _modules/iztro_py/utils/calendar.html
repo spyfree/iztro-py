@@ -73,12 +73,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.utils.calendar</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Calendar conversion utilities for iztro-py</span>
 
 <span class="sd">Provides functions for converting between solar and lunar calendars,</span>
 <span class="sd">and calculating heavenly stems and earthly branches (天干地支).</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">cast</span>
@@ -108,7 +108,7 @@
 <div class="viewcode-block" id="solar_to_lunar">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.solar_to_lunar">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">solar_to_lunar</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LunarDate</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    阳历转农历</span>
 
 <span class="sd">    返回原始农历日期（闰月以 is_leap_month 标记）。</span>
@@ -125,7 +125,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: 如果日期无效</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">solar</span> <span class="o">=</span> <span class="n">LunarSolar</span><span class="o">.</span><span class="n">fromYmd</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
         <span class="n">lunar</span> <span class="o">=</span> <span class="n">solar</span><span class="o">.</span><span class="n">getLunar</span><span class="p">()</span>
@@ -137,14 +137,14 @@
             <span class="n">is_leap_month</span><span class="o">=</span><span class="n">lunar_month</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error converting solar to lunar: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error converting solar to lunar: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
 
 
 
 <div class="viewcode-block" id="parse_solar_date">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.parse_solar_date">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_solar_date</span><span class="p">(</span><span class="n">date_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    解析阳历日期字符串</span>
 
 <span class="sd">    Args:</span>
@@ -155,11 +155,11 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: 如果日期格式无效</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="n">date_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">date_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid date format: </span><span class="si">{</span><span class="n">date_str</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid date format: </span><span class="si">{</span><span class="n">date_str</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">year</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">month</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -168,7 +168,7 @@
         <span class="k">return</span> <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span>
 
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid date string: </span><span class="si">{</span><span class="n">date_str</span><span class="si">}</span><span class="s2">. Expected format: YYYY-M-D&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid date string: </span><span class="si">{</span><span class="n">date_str</span><span class="si">}</span><span class="s2">. Expected format: YYYY-M-D"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></div>
 
 
 
@@ -182,7 +182,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">lunar_to_solar</span><span class="p">(</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">is_leap_month</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    农历转阳历</span>
 
 <span class="sd">    Args:</span>
@@ -196,21 +196,21 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: 如果日期无效</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">lunar_month</span> <span class="o">=</span> <span class="o">-</span><span class="n">month</span> <span class="k">if</span> <span class="n">is_leap_month</span> <span class="k">else</span> <span class="n">month</span>
         <span class="n">lunar</span> <span class="o">=</span> <span class="n">LunarDateValue</span><span class="o">.</span><span class="n">fromYmd</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">lunar_month</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
         <span class="n">solar</span> <span class="o">=</span> <span class="n">lunar</span><span class="o">.</span><span class="n">getSolar</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">solar</span><span class="o">.</span><span class="n">getYear</span><span class="p">(),</span> <span class="n">solar</span><span class="o">.</span><span class="n">getMonth</span><span class="p">(),</span> <span class="n">solar</span><span class="o">.</span><span class="n">getDay</span><span class="p">()</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error converting lunar to solar: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error converting lunar to solar: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
 
 
 
 <div class="viewcode-block" id="parse_lunar_date">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.parse_lunar_date">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_lunar_date</span><span class="p">(</span><span class="n">date_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    解析农历日期字符串</span>
 
 <span class="sd">    Args:</span>
@@ -221,7 +221,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: 如果日期格式无效</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">parse_solar_date</span><span class="p">(</span><span class="n">date_str</span><span class="p">)</span>  <span class="c1"># 格式相同</span></div>
 
 
@@ -234,7 +234,7 @@
 <div class="viewcode-block" id="get_year_stem_branch">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.get_year_stem_branch">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_year_stem_branch</span><span class="p">(</span><span class="n">lunar_year</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据**农历**年份计算年干支</span>
 
 <span class="sd">    年干 = (农历年 - 4) % 10</span>
@@ -242,11 +242,11 @@
 
 <span class="sd">    .. warning::</span>
 <span class="sd">        入参必须是**农历年**，不是阳历年。本库的年柱以正月初一分界</span>
-<span class="sd">        （对齐 iztro ``yearDivide=&#39;normal&#39;``），元旦到春节之间阳历年已经</span>
+<span class="sd">        （对齐 iztro ``yearDivide='normal'``），元旦到春节之间阳历年已经</span>
 <span class="sd">        进位、农历年还没有，此时传阳历年会整整差一年：</span>
 
 <span class="sd">        &gt;&gt;&gt; get_year_stem_branch(2000)          # 农历庚辰年 → 正确</span>
-<span class="sd">        (&#39;gengHeavenly&#39;, &#39;chenEarthly&#39;)</span>
+<span class="sd">        ('gengHeavenly', 'chenEarthly')</span>
 <span class="sd">        &gt;&gt;&gt; # 但 2000-01-20 当天农历仍是己卯年，传 2000 会得到错误的庚辰</span>
 
 <span class="sd">        要从**阳历日期**得到年柱，请用</span>
@@ -257,7 +257,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (天干, 地支) 元组</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">stem_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">lunar_year</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">%</span> <span class="mi">10</span>
     <span class="n">branch_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">lunar_year</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span>
 
@@ -270,7 +270,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_month_stem_branch</span><span class="p">(</span>
     <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据年干和月份计算月干支（五虎遁）</span>
 
 <span class="sd">    五虎遁口诀：</span>
@@ -284,7 +284,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (天干, 地支) 元组</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># 月支固定：寅(正月)开始</span>
     <span class="c1"># 索引：寅=2, 卯=3, ..., 丑=1</span>
     <span class="n">branch_index</span> <span class="o">=</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">month</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 正月从寅开始，索引2</span>
@@ -305,12 +305,12 @@
 <div class="viewcode-block" id="get_day_stem_branch">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.get_day_stem_branch">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_day_stem_branch</span><span class="p">(</span><span class="n">solar_date</span><span class="p">:</span> <span class="n">date</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据阳历日期计算日干支</span>
 
 <span class="sd">    返回该**日历日**的日柱（正午取值，不做晚子时进位）。晚子时按次日计算</span>
 <span class="sd">    的规则由 :func:`get_heavenly_stem_and_earthly_branch_date` 处理</span>
-<span class="sd">    （对齐 iztro ``dayDivide=&#39;forward&#39;``）。</span>
+<span class="sd">    （对齐 iztro ``dayDivide='forward'``）。</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        solar_date: 日期对象</span>
@@ -323,7 +323,7 @@
 <span class="sd">        :func:`get_heavenly_stem_and_earthly_branch_date` 走同一套历法数据，</span>
 <span class="sd">        两者不会再分叉。此前这里用「公元元年1月1日为甲子日后第37天」的自</span>
 <span class="sd">        制偏移量，锚点是错的，导致**每一个日期**的日柱都偏了 51 天。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># 固定取正午：避开 23:00 之后的晚子时进位，得到的就是该日历日的日柱。</span>
     <span class="n">solar</span> <span class="o">=</span> <span class="n">LunarSolar</span><span class="o">.</span><span class="n">fromYmdHms</span><span class="p">(</span><span class="n">solar_date</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">solar_date</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">solar_date</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_parse_ganzhi</span><span class="p">(</span><span class="n">solar</span><span class="o">.</span><span class="n">getLunar</span><span class="p">()</span><span class="o">.</span><span class="n">getDayInGanZhi</span><span class="p">())</span></div>
@@ -335,7 +335,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_time_stem_branch</span><span class="p">(</span>
     <span class="n">day_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据日干和时辰索引计算时干支（五鼠遁）</span>
 
 <span class="sd">    五鼠遁口诀：</span>
@@ -345,14 +345,14 @@
 
 <span class="sd">    .. warning::</span>
 <span class="sd">        ``time_index=12``（晚子时，23:00~00:00）时，本库的日柱已经进位到次日</span>
-<span class="sd">        （对齐 iztro ``dayDivide=&#39;forward&#39;``），因此**必须传次日的日干**，</span>
+<span class="sd">        （对齐 iztro ``dayDivide='forward'``），因此**必须传次日的日干**，</span>
 <span class="sd">        传当天日干会得到错误的时柱：</span>
 
 <span class="sd">        &gt;&gt;&gt; # 1990-10-21 当天日干为己、次日为庚</span>
-<span class="sd">        &gt;&gt;&gt; get_time_stem_branch(&#39;jiHeavenly&#39;, 12)      # 传当天 → 甲子（错）</span>
-<span class="sd">        (&#39;jiaHeavenly&#39;, &#39;ziEarthly&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; get_time_stem_branch(&#39;gengHeavenly&#39;, 12)    # 传次日 → 丙子（对）</span>
-<span class="sd">        (&#39;bingHeavenly&#39;, &#39;ziEarthly&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; get_time_stem_branch('jiHeavenly', 12)      # 传当天 → 甲子（错）</span>
+<span class="sd">        ('jiaHeavenly', 'ziEarthly')</span>
+<span class="sd">        &gt;&gt;&gt; get_time_stem_branch('gengHeavenly', 12)    # 传次日 → 丙子（对）</span>
+<span class="sd">        ('bingHeavenly', 'ziEarthly')</span>
 
 <span class="sd">        要从阳历日期直接得到时柱，请用</span>
 <span class="sd">        :func:`get_heavenly_stem_and_earthly_branch_date`，它已处理好进位。</span>
@@ -363,7 +363,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (天干, 地支) 元组</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># 时支：子=0, 丑=1, ..., 亥=11</span>
     <span class="c1"># 特殊处理：早子时(0)和晚子时(12)都是子时</span>
     <span class="n">time_branch_index</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">time_index</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="k">else</span> <span class="n">time_index</span>
@@ -387,13 +387,13 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_heavenly_stem_and_earthly_branch_date</span><span class="p">(</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">lunar_month</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HeavenlyStemAndEarthlyBranchDate</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取完整的四柱（年月日时的天干地支）</span>
 
-<span class="sd">    对齐 iztro 默认配置（yearDivide=&#39;normal&#39;、horoscopeDivide=&#39;normal&#39;）：</span>
+<span class="sd">    对齐 iztro 默认配置（yearDivide='normal'、horoscopeDivide='normal'）：</span>
 <span class="sd">    - 年柱以农历正月初一为分界（非立春）</span>
 <span class="sd">    - 月柱按农历月序自年干起五虎遁（闰月下半月算下月）</span>
-<span class="sd">    - 日柱晚子时（23:00 后）按次日计算（dayDivide=&#39;forward&#39;）</span>
+<span class="sd">    - 日柱晚子时（23:00 后）按次日计算（dayDivide='forward'）</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        year: 阳历年</span>
@@ -404,7 +404,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        HeavenlyStemAndEarthlyBranchDate对象</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">solar</span> <span class="o">=</span> <span class="n">LunarSolar</span><span class="o">.</span><span class="n">fromYmdHms</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">_time_index_to_hour</span><span class="p">(</span><span class="n">time_index</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">lunar</span> <span class="o">=</span> <span class="n">solar</span><span class="o">.</span><span class="n">getLunar</span><span class="p">()</span>
 
@@ -427,9 +427,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_normal_month_stem_branch</span><span class="p">(</span>
-    <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">lunar</span><span class="p">:</span> <span class="s2">&quot;LunarDateValue&quot;</span>
+    <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">lunar</span><span class="p">:</span> <span class="s2">"LunarDateValue"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;按农历月序（初一分界）计算月干支，对齐 lunar-lite 的 normal 模式。&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""按农历月序（初一分界）计算月干支，对齐 lunar-lite 的 normal 模式。"""</span>
     <span class="n">raw_month</span> <span class="o">=</span> <span class="n">lunar</span><span class="o">.</span><span class="n">getMonth</span><span class="p">()</span>
     <span class="n">month_num</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">raw_month</span><span class="p">)</span>
     <span class="c1"># 闰月下半月按下一个月计算</span>
@@ -439,7 +439,7 @@
     <span class="n">stem_index</span> <span class="o">=</span> <span class="n">fix_index</span><span class="p">(</span>
         <span class="n">HEAVENLY_STEMS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">first_month_stem</span><span class="p">)</span> <span class="o">+</span> <span class="n">month_num</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">leap_addition</span><span class="p">,</span> <span class="mi">10</span>
     <span class="p">)</span>
-    <span class="n">branch_index</span> <span class="o">=</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">EARTHLY_BRANCHES</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;yinEarthly&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="n">month_num</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">leap_addition</span><span class="p">)</span>
+    <span class="n">branch_index</span> <span class="o">=</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">EARTHLY_BRANCHES</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"yinEarthly"</span><span class="p">)</span> <span class="o">+</span> <span class="n">month_num</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">leap_addition</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">HEAVENLY_STEMS</span><span class="p">[</span><span class="n">stem_index</span><span class="p">],</span> <span class="n">EARTHLY_BRANCHES</span><span class="p">[</span><span class="n">branch_index</span><span class="p">]</span>
 
 
@@ -449,42 +449,42 @@
 
 <span class="c1"># 生肖对应地支（值为 i18n 翻译键）</span>
 <span class="n">ZODIAC_NAMES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;ziEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;rat&quot;</span><span class="p">,</span>  <span class="c1"># 鼠</span>
-    <span class="s2">&quot;chouEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;ox&quot;</span><span class="p">,</span>  <span class="c1"># 牛</span>
-    <span class="s2">&quot;yinEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;tiger&quot;</span><span class="p">,</span>  <span class="c1"># 虎</span>
-    <span class="s2">&quot;maoEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;rabbit&quot;</span><span class="p">,</span>  <span class="c1"># 兔</span>
-    <span class="s2">&quot;chenEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;dragon&quot;</span><span class="p">,</span>  <span class="c1"># 龙</span>
-    <span class="s2">&quot;siEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;snake&quot;</span><span class="p">,</span>  <span class="c1"># 蛇</span>
-    <span class="s2">&quot;wuEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;horse&quot;</span><span class="p">,</span>  <span class="c1"># 马</span>
-    <span class="s2">&quot;weiEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;sheep&quot;</span><span class="p">,</span>  <span class="c1"># 羊</span>
-    <span class="s2">&quot;shenEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;monkey&quot;</span><span class="p">,</span>  <span class="c1"># 猴</span>
-    <span class="s2">&quot;youEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;rooster&quot;</span><span class="p">,</span>  <span class="c1"># 鸡</span>
-    <span class="s2">&quot;xuEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;dog&quot;</span><span class="p">,</span>  <span class="c1"># 狗</span>
-    <span class="s2">&quot;haiEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;pig&quot;</span><span class="p">,</span>  <span class="c1"># 猪</span>
+    <span class="s2">"ziEarthly"</span><span class="p">:</span> <span class="s2">"rat"</span><span class="p">,</span>  <span class="c1"># 鼠</span>
+    <span class="s2">"chouEarthly"</span><span class="p">:</span> <span class="s2">"ox"</span><span class="p">,</span>  <span class="c1"># 牛</span>
+    <span class="s2">"yinEarthly"</span><span class="p">:</span> <span class="s2">"tiger"</span><span class="p">,</span>  <span class="c1"># 虎</span>
+    <span class="s2">"maoEarthly"</span><span class="p">:</span> <span class="s2">"rabbit"</span><span class="p">,</span>  <span class="c1"># 兔</span>
+    <span class="s2">"chenEarthly"</span><span class="p">:</span> <span class="s2">"dragon"</span><span class="p">,</span>  <span class="c1"># 龙</span>
+    <span class="s2">"siEarthly"</span><span class="p">:</span> <span class="s2">"snake"</span><span class="p">,</span>  <span class="c1"># 蛇</span>
+    <span class="s2">"wuEarthly"</span><span class="p">:</span> <span class="s2">"horse"</span><span class="p">,</span>  <span class="c1"># 马</span>
+    <span class="s2">"weiEarthly"</span><span class="p">:</span> <span class="s2">"sheep"</span><span class="p">,</span>  <span class="c1"># 羊</span>
+    <span class="s2">"shenEarthly"</span><span class="p">:</span> <span class="s2">"monkey"</span><span class="p">,</span>  <span class="c1"># 猴</span>
+    <span class="s2">"youEarthly"</span><span class="p">:</span> <span class="s2">"rooster"</span><span class="p">,</span>  <span class="c1"># 鸡</span>
+    <span class="s2">"xuEarthly"</span><span class="p">:</span> <span class="s2">"dog"</span><span class="p">,</span>  <span class="c1"># 狗</span>
+    <span class="s2">"haiEarthly"</span><span class="p">:</span> <span class="s2">"pig"</span><span class="p">,</span>  <span class="c1"># 猪</span>
 <span class="p">}</span>
 
 <span class="c1"># 星座日期范围 (月, 日)，值为 i18n 翻译键</span>
 <span class="n">SIGN_DATES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="s2">&quot;aries&quot;</span><span class="p">),</span>  <span class="c1"># 白羊座</span>
-    <span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="s2">&quot;taurus&quot;</span><span class="p">),</span>  <span class="c1"># 金牛座</span>
-    <span class="p">((</span><span class="mi">5</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="s2">&quot;gemini&quot;</span><span class="p">),</span>  <span class="c1"># 双子座</span>
-    <span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">&quot;cancer&quot;</span><span class="p">),</span>  <span class="c1"># 巨蟹座</span>
-    <span class="p">((</span><span class="mi">7</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">&quot;leo&quot;</span><span class="p">),</span>  <span class="c1"># 狮子座</span>
-    <span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">&quot;virgo&quot;</span><span class="p">),</span>  <span class="c1"># 处女座</span>
-    <span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="s2">&quot;libra&quot;</span><span class="p">),</span>  <span class="c1"># 天秤座</span>
-    <span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">&quot;scorpio&quot;</span><span class="p">),</span>  <span class="c1"># 天蝎座</span>
-    <span class="p">((</span><span class="mi">11</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="s2">&quot;sagittarius&quot;</span><span class="p">),</span>  <span class="c1"># 射手座</span>
-    <span class="p">((</span><span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="s2">&quot;capricorn&quot;</span><span class="p">),</span>  <span class="c1"># 摩羯座</span>
-    <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="s2">&quot;capricorn&quot;</span><span class="p">),</span>  <span class="c1"># 摩羯座（跨年后半段）</span>
-    <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="s2">&quot;aquarius&quot;</span><span class="p">),</span>  <span class="c1"># 水瓶座</span>
-    <span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="s2">&quot;pisces&quot;</span><span class="p">),</span>  <span class="c1"># 双鱼座</span>
+    <span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="s2">"aries"</span><span class="p">),</span>  <span class="c1"># 白羊座</span>
+    <span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="s2">"taurus"</span><span class="p">),</span>  <span class="c1"># 金牛座</span>
+    <span class="p">((</span><span class="mi">5</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="s2">"gemini"</span><span class="p">),</span>  <span class="c1"># 双子座</span>
+    <span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">"cancer"</span><span class="p">),</span>  <span class="c1"># 巨蟹座</span>
+    <span class="p">((</span><span class="mi">7</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">"leo"</span><span class="p">),</span>  <span class="c1"># 狮子座</span>
+    <span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">"virgo"</span><span class="p">),</span>  <span class="c1"># 处女座</span>
+    <span class="p">((</span><span class="mi">9</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="s2">"libra"</span><span class="p">),</span>  <span class="c1"># 天秤座</span>
+    <span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="s2">"scorpio"</span><span class="p">),</span>  <span class="c1"># 天蝎座</span>
+    <span class="p">((</span><span class="mi">11</span><span class="p">,</span> <span class="mi">23</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="s2">"sagittarius"</span><span class="p">),</span>  <span class="c1"># 射手座</span>
+    <span class="p">((</span><span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="s2">"capricorn"</span><span class="p">),</span>  <span class="c1"># 摩羯座</span>
+    <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="s2">"capricorn"</span><span class="p">),</span>  <span class="c1"># 摩羯座（跨年后半段）</span>
+    <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="s2">"aquarius"</span><span class="p">),</span>  <span class="c1"># 水瓶座</span>
+    <span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="s2">"pisces"</span><span class="p">),</span>  <span class="c1"># 双鱼座</span>
 <span class="p">]</span>
 
 
 <div class="viewcode-block" id="get_zodiac">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.get_zodiac">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_zodiac</span><span class="p">(</span><span class="n">year_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据年支获取生肖</span>
 
 <span class="sd">    Args:</span>
@@ -492,21 +492,21 @@
 <span class="sd">        lang: 目标语言代码，默认使用当前全局语言</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        本地化生肖名称，如 &quot;龙&quot; / &quot;dragon&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        本地化生肖名称，如 "龙" / "dragon"</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">t</span>
 
     <span class="n">key</span> <span class="o">=</span> <span class="n">ZODIAC_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">year_branch</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;未知&quot;</span>
-    <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;zodiac.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="s2">"未知"</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"zodiac.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="get_sign">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.get_sign">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_sign</span><span class="p">(</span><span class="n">month</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">day</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据阳历月日获取星座</span>
 
 <span class="sd">    Args:</span>
@@ -515,8 +515,8 @@
 <span class="sd">        lang: 目标语言代码，默认使用当前全局语言</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        本地化星座名称，如 &quot;狮子座&quot; / &quot;leo&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        本地化星座名称，如 "狮子座" / "leo"</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">t</span>
 
     <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">sign_key</span> <span class="ow">in</span> <span class="n">SIGN_DATES</span><span class="p">:</span>
@@ -526,15 +526,15 @@
         <span class="k">if</span> <span class="n">start_month</span> <span class="o">==</span> <span class="n">end_month</span><span class="p">:</span>
             <span class="c1"># 同一个月内</span>
             <span class="k">if</span> <span class="n">month</span> <span class="o">==</span> <span class="n">start_month</span> <span class="ow">and</span> <span class="n">start_day</span> <span class="o">&lt;=</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="n">end_day</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sign.</span><span class="si">{</span><span class="n">sign_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sign.</span><span class="si">{</span><span class="n">sign_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># 跨月</span>
             <span class="k">if</span> <span class="p">(</span><span class="n">month</span> <span class="o">==</span> <span class="n">start_month</span> <span class="ow">and</span> <span class="n">day</span> <span class="o">&gt;=</span> <span class="n">start_day</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
                 <span class="n">month</span> <span class="o">==</span> <span class="n">end_month</span> <span class="ow">and</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="n">end_day</span>
             <span class="p">):</span>
-                <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sign.</span><span class="si">{</span><span class="n">sign_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sign.</span><span class="si">{</span><span class="n">sign_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="s2">&quot;未知&quot;</span></div>
+    <span class="k">return</span> <span class="s2">"未知"</span></div>
 
 
 
@@ -546,132 +546,132 @@
 <div class="viewcode-block" id="format_lunar_date">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.format_lunar_date">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">format_lunar_date</span><span class="p">(</span><span class="n">lunar_date</span><span class="p">:</span> <span class="n">LunarDate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    格式化农历日期为中文字符串</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        lunar_date: 农历日期对象</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        格式化后的字符串，如 &quot;2000年七月十八&quot; 或 &quot;2000年闰七月十八&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        格式化后的字符串，如 "2000年七月十八" 或 "2000年闰七月十八"</span>
+<span class="sd">    """</span>
     <span class="c1"># 数字转中文</span>
-    <span class="n">chinese_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;〇&quot;</span><span class="p">,</span> <span class="s2">&quot;一&quot;</span><span class="p">,</span> <span class="s2">&quot;二&quot;</span><span class="p">,</span> <span class="s2">&quot;三&quot;</span><span class="p">,</span> <span class="s2">&quot;四&quot;</span><span class="p">,</span> <span class="s2">&quot;五&quot;</span><span class="p">,</span> <span class="s2">&quot;六&quot;</span><span class="p">,</span> <span class="s2">&quot;七&quot;</span><span class="p">,</span> <span class="s2">&quot;八&quot;</span><span class="p">,</span> <span class="s2">&quot;九&quot;</span><span class="p">,</span> <span class="s2">&quot;十&quot;</span><span class="p">]</span>
-    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;正&quot;</span><span class="p">,</span> <span class="s2">&quot;二&quot;</span><span class="p">,</span> <span class="s2">&quot;三&quot;</span><span class="p">,</span> <span class="s2">&quot;四&quot;</span><span class="p">,</span> <span class="s2">&quot;五&quot;</span><span class="p">,</span> <span class="s2">&quot;六&quot;</span><span class="p">,</span> <span class="s2">&quot;七&quot;</span><span class="p">,</span> <span class="s2">&quot;八&quot;</span><span class="p">,</span> <span class="s2">&quot;九&quot;</span><span class="p">,</span> <span class="s2">&quot;十&quot;</span><span class="p">,</span> <span class="s2">&quot;冬&quot;</span><span class="p">,</span> <span class="s2">&quot;腊&quot;</span><span class="p">]</span>
+    <span class="n">chinese_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"〇"</span><span class="p">,</span> <span class="s2">"一"</span><span class="p">,</span> <span class="s2">"二"</span><span class="p">,</span> <span class="s2">"三"</span><span class="p">,</span> <span class="s2">"四"</span><span class="p">,</span> <span class="s2">"五"</span><span class="p">,</span> <span class="s2">"六"</span><span class="p">,</span> <span class="s2">"七"</span><span class="p">,</span> <span class="s2">"八"</span><span class="p">,</span> <span class="s2">"九"</span><span class="p">,</span> <span class="s2">"十"</span><span class="p">]</span>
+    <span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"正"</span><span class="p">,</span> <span class="s2">"二"</span><span class="p">,</span> <span class="s2">"三"</span><span class="p">,</span> <span class="s2">"四"</span><span class="p">,</span> <span class="s2">"五"</span><span class="p">,</span> <span class="s2">"六"</span><span class="p">,</span> <span class="s2">"七"</span><span class="p">,</span> <span class="s2">"八"</span><span class="p">,</span> <span class="s2">"九"</span><span class="p">,</span> <span class="s2">"十"</span><span class="p">,</span> <span class="s2">"冬"</span><span class="p">,</span> <span class="s2">"腊"</span><span class="p">]</span>
 
     <span class="c1"># 月份</span>
     <span class="n">month_str</span> <span class="o">=</span> <span class="n">months</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">month</span><span class="p">]</span> <span class="k">if</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">month</span> <span class="o">&lt;=</span> <span class="mi">12</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">is_leap_month</span><span class="p">:</span>
-        <span class="n">month_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;闰</span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">month_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"闰</span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="c1"># 日期</span>
     <span class="k">if</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
-        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;初</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"初</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">elif</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">:</span>
-        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;十</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"十</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">elif</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span> <span class="o">==</span> <span class="mi">20</span><span class="p">:</span>
-        <span class="n">day_str</span> <span class="o">=</span> <span class="s2">&quot;二十&quot;</span>
+        <span class="n">day_str</span> <span class="o">=</span> <span class="s2">"二十"</span>
     <span class="k">elif</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;廿</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">20</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"廿</span><span class="si">{</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">20</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">elif</span> <span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span> <span class="o">==</span> <span class="mi">30</span><span class="p">:</span>
-        <span class="n">day_str</span> <span class="o">=</span> <span class="s2">&quot;三十&quot;</span>
+        <span class="n">day_str</span> <span class="o">=</span> <span class="s2">"三十"</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">day_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
 
-    <span class="n">year_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">year</span><span class="p">))</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">year_str</span><span class="si">}</span><span class="s2">年</span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2">月</span><span class="si">{</span><span class="n">day_str</span><span class="si">}</span><span class="s2">&quot;</span></div>
+    <span class="n">year_str</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chinese_numbers</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">lunar_date</span><span class="o">.</span><span class="n">year</span><span class="p">))</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">year_str</span><span class="si">}</span><span class="s2">年</span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2">月</span><span class="si">{</span><span class="n">day_str</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 
 <div class="viewcode-block" id="format_chinese_date">
 <a class="viewcode-back" href="../../../api/utils.html#iztro_py.utils.calendar.format_chinese_date">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">format_chinese_date</span><span class="p">(</span><span class="n">chinese_date</span><span class="p">:</span> <span class="n">HeavenlyStemAndEarthlyBranchDate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    格式化干支日期为中文字符串</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        chinese_date: 干支日期对象</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        格式化后的字符串，如 &quot;庚辰年七月十八 午时&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        格式化后的字符串，如 "庚辰年七月十八 午时"</span>
+<span class="sd">    """</span>
     <span class="c1"># 天干地支中文映射</span>
     <span class="n">stem_names</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;甲&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;乙&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;丙&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;丁&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;戊&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;己&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;庚&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;辛&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;renHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;壬&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;癸&quot;</span><span class="p">,</span>
+        <span class="s2">"jiaHeavenly"</span><span class="p">:</span> <span class="s2">"甲"</span><span class="p">,</span>
+        <span class="s2">"yiHeavenly"</span><span class="p">:</span> <span class="s2">"乙"</span><span class="p">,</span>
+        <span class="s2">"bingHeavenly"</span><span class="p">:</span> <span class="s2">"丙"</span><span class="p">,</span>
+        <span class="s2">"dingHeavenly"</span><span class="p">:</span> <span class="s2">"丁"</span><span class="p">,</span>
+        <span class="s2">"wuHeavenly"</span><span class="p">:</span> <span class="s2">"戊"</span><span class="p">,</span>
+        <span class="s2">"jiHeavenly"</span><span class="p">:</span> <span class="s2">"己"</span><span class="p">,</span>
+        <span class="s2">"gengHeavenly"</span><span class="p">:</span> <span class="s2">"庚"</span><span class="p">,</span>
+        <span class="s2">"xinHeavenly"</span><span class="p">:</span> <span class="s2">"辛"</span><span class="p">,</span>
+        <span class="s2">"renHeavenly"</span><span class="p">:</span> <span class="s2">"壬"</span><span class="p">,</span>
+        <span class="s2">"guiHeavenly"</span><span class="p">:</span> <span class="s2">"癸"</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="n">branch_names</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;ziEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;子&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;chouEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;丑&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;yinEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;寅&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;maoEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;卯&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;chenEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;辰&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;siEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;巳&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wuEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;午&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;weiEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;未&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;shenEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;申&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;youEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;酉&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;xuEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;戌&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;haiEarthly&quot;</span><span class="p">:</span> <span class="s2">&quot;亥&quot;</span><span class="p">,</span>
+        <span class="s2">"ziEarthly"</span><span class="p">:</span> <span class="s2">"子"</span><span class="p">,</span>
+        <span class="s2">"chouEarthly"</span><span class="p">:</span> <span class="s2">"丑"</span><span class="p">,</span>
+        <span class="s2">"yinEarthly"</span><span class="p">:</span> <span class="s2">"寅"</span><span class="p">,</span>
+        <span class="s2">"maoEarthly"</span><span class="p">:</span> <span class="s2">"卯"</span><span class="p">,</span>
+        <span class="s2">"chenEarthly"</span><span class="p">:</span> <span class="s2">"辰"</span><span class="p">,</span>
+        <span class="s2">"siEarthly"</span><span class="p">:</span> <span class="s2">"巳"</span><span class="p">,</span>
+        <span class="s2">"wuEarthly"</span><span class="p">:</span> <span class="s2">"午"</span><span class="p">,</span>
+        <span class="s2">"weiEarthly"</span><span class="p">:</span> <span class="s2">"未"</span><span class="p">,</span>
+        <span class="s2">"shenEarthly"</span><span class="p">:</span> <span class="s2">"申"</span><span class="p">,</span>
+        <span class="s2">"youEarthly"</span><span class="p">:</span> <span class="s2">"酉"</span><span class="p">,</span>
+        <span class="s2">"xuEarthly"</span><span class="p">:</span> <span class="s2">"戌"</span><span class="p">,</span>
+        <span class="s2">"haiEarthly"</span><span class="p">:</span> <span class="s2">"亥"</span><span class="p">,</span>
     <span class="p">}</span>
 
-    <span class="n">year_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">year_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">year_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">month_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">month_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">month_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">day_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">day_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">time_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">time_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">time_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">year_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">year_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">year_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">month_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">month_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">month_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">day_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">day_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">day_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">time_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">time_stem</span><span class="p">]</span><span class="si">}{</span><span class="n">branch_names</span><span class="p">[</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">time_branch</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">year_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">day_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_str</span><span class="si">}</span><span class="s2">&quot;</span></div>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">year_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">month_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">day_str</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">time_str</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_time_index_to_hour</span><span class="p">(</span><span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Map iztro time index to a concrete hour for `lunar_python`.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Map iztro time index to a concrete hour for `lunar_python`."""</span>
     <span class="n">time_index_to_hour</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">23</span><span class="p">]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">time_index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">time_index_to_hour</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid time index: </span><span class="si">{</span><span class="n">time_index</span><span class="si">}</span><span class="s2">. Must be 0-12.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid time index: </span><span class="si">{</span><span class="n">time_index</span><span class="si">}</span><span class="s2">. Must be 0-12."</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">time_index_to_hour</span><span class="p">[</span><span class="n">time_index</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_parse_ganzhi</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">EarthlyBranchName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a 2-char Chinese ganzhi string like &#39;庚午&#39; into internal enum keys.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert a 2-char Chinese ganzhi string like '庚午' into internal enum keys."""</span>
     <span class="n">stem_map</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;甲&quot;</span><span class="p">:</span> <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;乙&quot;</span><span class="p">:</span> <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;丙&quot;</span><span class="p">:</span> <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;丁&quot;</span><span class="p">:</span> <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;戊&quot;</span><span class="p">:</span> <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;己&quot;</span><span class="p">:</span> <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;庚&quot;</span><span class="p">:</span> <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;辛&quot;</span><span class="p">:</span> <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;壬&quot;</span><span class="p">:</span> <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;癸&quot;</span><span class="p">:</span> <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">,</span>
+        <span class="s2">"甲"</span><span class="p">:</span> <span class="s2">"jiaHeavenly"</span><span class="p">,</span>
+        <span class="s2">"乙"</span><span class="p">:</span> <span class="s2">"yiHeavenly"</span><span class="p">,</span>
+        <span class="s2">"丙"</span><span class="p">:</span> <span class="s2">"bingHeavenly"</span><span class="p">,</span>
+        <span class="s2">"丁"</span><span class="p">:</span> <span class="s2">"dingHeavenly"</span><span class="p">,</span>
+        <span class="s2">"戊"</span><span class="p">:</span> <span class="s2">"wuHeavenly"</span><span class="p">,</span>
+        <span class="s2">"己"</span><span class="p">:</span> <span class="s2">"jiHeavenly"</span><span class="p">,</span>
+        <span class="s2">"庚"</span><span class="p">:</span> <span class="s2">"gengHeavenly"</span><span class="p">,</span>
+        <span class="s2">"辛"</span><span class="p">:</span> <span class="s2">"xinHeavenly"</span><span class="p">,</span>
+        <span class="s2">"壬"</span><span class="p">:</span> <span class="s2">"renHeavenly"</span><span class="p">,</span>
+        <span class="s2">"癸"</span><span class="p">:</span> <span class="s2">"guiHeavenly"</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="n">branch_map</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;子&quot;</span><span class="p">:</span> <span class="s2">&quot;ziEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;丑&quot;</span><span class="p">:</span> <span class="s2">&quot;chouEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;寅&quot;</span><span class="p">:</span> <span class="s2">&quot;yinEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;卯&quot;</span><span class="p">:</span> <span class="s2">&quot;maoEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;辰&quot;</span><span class="p">:</span> <span class="s2">&quot;chenEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;巳&quot;</span><span class="p">:</span> <span class="s2">&quot;siEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;午&quot;</span><span class="p">:</span> <span class="s2">&quot;wuEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;未&quot;</span><span class="p">:</span> <span class="s2">&quot;weiEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;申&quot;</span><span class="p">:</span> <span class="s2">&quot;shenEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;酉&quot;</span><span class="p">:</span> <span class="s2">&quot;youEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;戌&quot;</span><span class="p">:</span> <span class="s2">&quot;xuEarthly&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;亥&quot;</span><span class="p">:</span> <span class="s2">&quot;haiEarthly&quot;</span><span class="p">,</span>
+        <span class="s2">"子"</span><span class="p">:</span> <span class="s2">"ziEarthly"</span><span class="p">,</span>
+        <span class="s2">"丑"</span><span class="p">:</span> <span class="s2">"chouEarthly"</span><span class="p">,</span>
+        <span class="s2">"寅"</span><span class="p">:</span> <span class="s2">"yinEarthly"</span><span class="p">,</span>
+        <span class="s2">"卯"</span><span class="p">:</span> <span class="s2">"maoEarthly"</span><span class="p">,</span>
+        <span class="s2">"辰"</span><span class="p">:</span> <span class="s2">"chenEarthly"</span><span class="p">,</span>
+        <span class="s2">"巳"</span><span class="p">:</span> <span class="s2">"siEarthly"</span><span class="p">,</span>
+        <span class="s2">"午"</span><span class="p">:</span> <span class="s2">"wuEarthly"</span><span class="p">,</span>
+        <span class="s2">"未"</span><span class="p">:</span> <span class="s2">"weiEarthly"</span><span class="p">,</span>
+        <span class="s2">"申"</span><span class="p">:</span> <span class="s2">"shenEarthly"</span><span class="p">,</span>
+        <span class="s2">"酉"</span><span class="p">:</span> <span class="s2">"youEarthly"</span><span class="p">,</span>
+        <span class="s2">"戌"</span><span class="p">:</span> <span class="s2">"xuEarthly"</span><span class="p">,</span>
+        <span class="s2">"亥"</span><span class="p">:</span> <span class="s2">"haiEarthly"</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid ganzhi value: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid ganzhi value: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">cast</span><span class="p">(</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">stem_map</span><span class="p">[</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">]]),</span>
         <span class="n">cast</span><span class="p">(</span><span class="n">EarthlyBranchName</span><span class="p">,</span> <span class="n">branch_map</span><span class="p">[</span><span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">]]),</span>

@@ -73,12 +73,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.data.constants</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Constants and reference data for iztro-py</span>
 
 <span class="sd">This module contains all constant values, lookup tables, and reference data</span>
 <span class="sd">used for Zi Wei Dou Shu calculations.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
 
@@ -96,36 +96,36 @@
 
 <span class="c1"># 时辰列表（13个，包括早子时和晚子时）</span>
 <span class="n">CHINESE_TIME</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ChineseTime</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;earlyRatHour&quot;</span><span class="p">,</span>  <span class="c1"># 0  子时 00:00~01:00</span>
-    <span class="s2">&quot;oxHour&quot;</span><span class="p">,</span>  <span class="c1"># 1  丑时 01:00~03:00</span>
-    <span class="s2">&quot;tigerHour&quot;</span><span class="p">,</span>  <span class="c1"># 2  寅时 03:00~05:00</span>
-    <span class="s2">&quot;rabbitHour&quot;</span><span class="p">,</span>  <span class="c1"># 3  卯时 05:00~07:00</span>
-    <span class="s2">&quot;dragonHour&quot;</span><span class="p">,</span>  <span class="c1"># 4  辰时 07:00~09:00</span>
-    <span class="s2">&quot;snakeHour&quot;</span><span class="p">,</span>  <span class="c1"># 5  巳时 09:00~11:00</span>
-    <span class="s2">&quot;horseHour&quot;</span><span class="p">,</span>  <span class="c1"># 6  午时 11:00~13:00</span>
-    <span class="s2">&quot;goatHour&quot;</span><span class="p">,</span>  <span class="c1"># 7  未时 13:00~15:00</span>
-    <span class="s2">&quot;monkeyHour&quot;</span><span class="p">,</span>  <span class="c1"># 8  申时 15:00~17:00</span>
-    <span class="s2">&quot;roosterHour&quot;</span><span class="p">,</span>  <span class="c1"># 9  酉时 17:00~19:00</span>
-    <span class="s2">&quot;dogHour&quot;</span><span class="p">,</span>  <span class="c1"># 10 戌时 19:00~21:00</span>
-    <span class="s2">&quot;pigHour&quot;</span><span class="p">,</span>  <span class="c1"># 11 亥时 21:00~23:00</span>
-    <span class="s2">&quot;lateRatHour&quot;</span><span class="p">,</span>  <span class="c1"># 12 子时 23:00~00:00</span>
+    <span class="s2">"earlyRatHour"</span><span class="p">,</span>  <span class="c1"># 0  子时 00:00~01:00</span>
+    <span class="s2">"oxHour"</span><span class="p">,</span>  <span class="c1"># 1  丑时 01:00~03:00</span>
+    <span class="s2">"tigerHour"</span><span class="p">,</span>  <span class="c1"># 2  寅时 03:00~05:00</span>
+    <span class="s2">"rabbitHour"</span><span class="p">,</span>  <span class="c1"># 3  卯时 05:00~07:00</span>
+    <span class="s2">"dragonHour"</span><span class="p">,</span>  <span class="c1"># 4  辰时 07:00~09:00</span>
+    <span class="s2">"snakeHour"</span><span class="p">,</span>  <span class="c1"># 5  巳时 09:00~11:00</span>
+    <span class="s2">"horseHour"</span><span class="p">,</span>  <span class="c1"># 6  午时 11:00~13:00</span>
+    <span class="s2">"goatHour"</span><span class="p">,</span>  <span class="c1"># 7  未时 13:00~15:00</span>
+    <span class="s2">"monkeyHour"</span><span class="p">,</span>  <span class="c1"># 8  申时 15:00~17:00</span>
+    <span class="s2">"roosterHour"</span><span class="p">,</span>  <span class="c1"># 9  酉时 17:00~19:00</span>
+    <span class="s2">"dogHour"</span><span class="p">,</span>  <span class="c1"># 10 戌时 19:00~21:00</span>
+    <span class="s2">"pigHour"</span><span class="p">,</span>  <span class="c1"># 11 亥时 21:00~23:00</span>
+    <span class="s2">"lateRatHour"</span><span class="p">,</span>  <span class="c1"># 12 子时 23:00~00:00</span>
 <span class="p">]</span>
 
 <span class="c1"># 时间范围</span>
 <span class="n">TIME_RANGE</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;00:00~01:00&quot;</span><span class="p">,</span>  <span class="c1"># 早子时</span>
-    <span class="s2">&quot;01:00~03:00&quot;</span><span class="p">,</span>  <span class="c1"># 丑时</span>
-    <span class="s2">&quot;03:00~05:00&quot;</span><span class="p">,</span>  <span class="c1"># 寅时</span>
-    <span class="s2">&quot;05:00~07:00&quot;</span><span class="p">,</span>  <span class="c1"># 卯时</span>
-    <span class="s2">&quot;07:00~09:00&quot;</span><span class="p">,</span>  <span class="c1"># 辰时</span>
-    <span class="s2">&quot;09:00~11:00&quot;</span><span class="p">,</span>  <span class="c1"># 巳时</span>
-    <span class="s2">&quot;11:00~13:00&quot;</span><span class="p">,</span>  <span class="c1"># 午时</span>
-    <span class="s2">&quot;13:00~15:00&quot;</span><span class="p">,</span>  <span class="c1"># 未时</span>
-    <span class="s2">&quot;15:00~17:00&quot;</span><span class="p">,</span>  <span class="c1"># 申时</span>
-    <span class="s2">&quot;17:00~19:00&quot;</span><span class="p">,</span>  <span class="c1"># 酉时</span>
-    <span class="s2">&quot;19:00~21:00&quot;</span><span class="p">,</span>  <span class="c1"># 戌时</span>
-    <span class="s2">&quot;21:00~23:00&quot;</span><span class="p">,</span>  <span class="c1"># 亥时</span>
-    <span class="s2">&quot;23:00~00:00&quot;</span><span class="p">,</span>  <span class="c1"># 晚子时</span>
+    <span class="s2">"00:00~01:00"</span><span class="p">,</span>  <span class="c1"># 早子时</span>
+    <span class="s2">"01:00~03:00"</span><span class="p">,</span>  <span class="c1"># 丑时</span>
+    <span class="s2">"03:00~05:00"</span><span class="p">,</span>  <span class="c1"># 寅时</span>
+    <span class="s2">"05:00~07:00"</span><span class="p">,</span>  <span class="c1"># 卯时</span>
+    <span class="s2">"07:00~09:00"</span><span class="p">,</span>  <span class="c1"># 辰时</span>
+    <span class="s2">"09:00~11:00"</span><span class="p">,</span>  <span class="c1"># 巳时</span>
+    <span class="s2">"11:00~13:00"</span><span class="p">,</span>  <span class="c1"># 午时</span>
+    <span class="s2">"13:00~15:00"</span><span class="p">,</span>  <span class="c1"># 未时</span>
+    <span class="s2">"15:00~17:00"</span><span class="p">,</span>  <span class="c1"># 申时</span>
+    <span class="s2">"17:00~19:00"</span><span class="p">,</span>  <span class="c1"># 酉时</span>
+    <span class="s2">"19:00~21:00"</span><span class="p">,</span>  <span class="c1"># 戌时</span>
+    <span class="s2">"21:00~23:00"</span><span class="p">,</span>  <span class="c1"># 亥时</span>
+    <span class="s2">"23:00~00:00"</span><span class="p">,</span>  <span class="c1"># 晚子时</span>
 <span class="p">]</span>
 
 
@@ -134,16 +134,16 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">HEAVENLY_STEMS</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 甲</span>
-    <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 乙</span>
-    <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丙</span>
-    <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丁</span>
-    <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 戊</span>
-    <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 己</span>
-    <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 庚</span>
-    <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 辛</span>
-    <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 壬</span>
-    <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 癸</span>
+    <span class="s2">"jiaHeavenly"</span><span class="p">,</span>  <span class="c1"># 甲</span>
+    <span class="s2">"yiHeavenly"</span><span class="p">,</span>  <span class="c1"># 乙</span>
+    <span class="s2">"bingHeavenly"</span><span class="p">,</span>  <span class="c1"># 丙</span>
+    <span class="s2">"dingHeavenly"</span><span class="p">,</span>  <span class="c1"># 丁</span>
+    <span class="s2">"wuHeavenly"</span><span class="p">,</span>  <span class="c1"># 戊</span>
+    <span class="s2">"jiHeavenly"</span><span class="p">,</span>  <span class="c1"># 己</span>
+    <span class="s2">"gengHeavenly"</span><span class="p">,</span>  <span class="c1"># 庚</span>
+    <span class="s2">"xinHeavenly"</span><span class="p">,</span>  <span class="c1"># 辛</span>
+    <span class="s2">"renHeavenly"</span><span class="p">,</span>  <span class="c1"># 壬</span>
+    <span class="s2">"guiHeavenly"</span><span class="p">,</span>  <span class="c1"># 癸</span>
 <span class="p">]</span>
 
 
@@ -152,18 +152,18 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">EARTHLY_BRANCHES</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">EarthlyBranchName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;ziEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 子</span>
-    <span class="s2">&quot;chouEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 丑</span>
-    <span class="s2">&quot;yinEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 寅</span>
-    <span class="s2">&quot;maoEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 卯</span>
-    <span class="s2">&quot;chenEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 辰</span>
-    <span class="s2">&quot;siEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 巳</span>
-    <span class="s2">&quot;wuEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 午</span>
-    <span class="s2">&quot;weiEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 未</span>
-    <span class="s2">&quot;shenEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 申</span>
-    <span class="s2">&quot;youEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 酉</span>
-    <span class="s2">&quot;xuEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 戌</span>
-    <span class="s2">&quot;haiEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 亥</span>
+    <span class="s2">"ziEarthly"</span><span class="p">,</span>  <span class="c1"># 子</span>
+    <span class="s2">"chouEarthly"</span><span class="p">,</span>  <span class="c1"># 丑</span>
+    <span class="s2">"yinEarthly"</span><span class="p">,</span>  <span class="c1"># 寅</span>
+    <span class="s2">"maoEarthly"</span><span class="p">,</span>  <span class="c1"># 卯</span>
+    <span class="s2">"chenEarthly"</span><span class="p">,</span>  <span class="c1"># 辰</span>
+    <span class="s2">"siEarthly"</span><span class="p">,</span>  <span class="c1"># 巳</span>
+    <span class="s2">"wuEarthly"</span><span class="p">,</span>  <span class="c1"># 午</span>
+    <span class="s2">"weiEarthly"</span><span class="p">,</span>  <span class="c1"># 未</span>
+    <span class="s2">"shenEarthly"</span><span class="p">,</span>  <span class="c1"># 申</span>
+    <span class="s2">"youEarthly"</span><span class="p">,</span>  <span class="c1"># 酉</span>
+    <span class="s2">"xuEarthly"</span><span class="p">,</span>  <span class="c1"># 戌</span>
+    <span class="s2">"haiEarthly"</span><span class="p">,</span>  <span class="c1"># 亥</span>
 <span class="p">]</span>
 
 
@@ -172,18 +172,18 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">PALACES</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">PalaceName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;soulPalace&quot;</span><span class="p">,</span>  <span class="c1"># 0 - 命宫</span>
-    <span class="s2">&quot;parentsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 1 - 父母宫</span>
-    <span class="s2">&quot;spiritPalace&quot;</span><span class="p">,</span>  <span class="c1"># 2 - 福德宫</span>
-    <span class="s2">&quot;propertyPalace&quot;</span><span class="p">,</span>  <span class="c1"># 3 - 田宅宫</span>
-    <span class="s2">&quot;careerPalace&quot;</span><span class="p">,</span>  <span class="c1"># 4 - 官禄宫</span>
-    <span class="s2">&quot;friendsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 5 - 奴仆宫（交友宫）</span>
-    <span class="s2">&quot;surfacePalace&quot;</span><span class="p">,</span>  <span class="c1"># 6 - 迁移宫</span>
-    <span class="s2">&quot;healthPalace&quot;</span><span class="p">,</span>  <span class="c1"># 7 - 疾厄宫</span>
-    <span class="s2">&quot;wealthPalace&quot;</span><span class="p">,</span>  <span class="c1"># 8 - 财帛宫</span>
-    <span class="s2">&quot;childrenPalace&quot;</span><span class="p">,</span>  <span class="c1"># 9 - 子女宫</span>
-    <span class="s2">&quot;spousePalace&quot;</span><span class="p">,</span>  <span class="c1"># 10 - 夫妻宫</span>
-    <span class="s2">&quot;siblingsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 11 - 兄弟宫</span>
+    <span class="s2">"soulPalace"</span><span class="p">,</span>  <span class="c1"># 0 - 命宫</span>
+    <span class="s2">"parentsPalace"</span><span class="p">,</span>  <span class="c1"># 1 - 父母宫</span>
+    <span class="s2">"spiritPalace"</span><span class="p">,</span>  <span class="c1"># 2 - 福德宫</span>
+    <span class="s2">"propertyPalace"</span><span class="p">,</span>  <span class="c1"># 3 - 田宅宫</span>
+    <span class="s2">"careerPalace"</span><span class="p">,</span>  <span class="c1"># 4 - 官禄宫</span>
+    <span class="s2">"friendsPalace"</span><span class="p">,</span>  <span class="c1"># 5 - 奴仆宫（交友宫）</span>
+    <span class="s2">"surfacePalace"</span><span class="p">,</span>  <span class="c1"># 6 - 迁移宫</span>
+    <span class="s2">"healthPalace"</span><span class="p">,</span>  <span class="c1"># 7 - 疾厄宫</span>
+    <span class="s2">"wealthPalace"</span><span class="p">,</span>  <span class="c1"># 8 - 财帛宫</span>
+    <span class="s2">"childrenPalace"</span><span class="p">,</span>  <span class="c1"># 9 - 子女宫</span>
+    <span class="s2">"spousePalace"</span><span class="p">,</span>  <span class="c1"># 10 - 夫妻宫</span>
+    <span class="s2">"siblingsPalace"</span><span class="p">,</span>  <span class="c1"># 11 - 兄弟宫</span>
 <span class="p">]</span>
 
 
@@ -192,20 +192,20 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">MAJOR_STARS</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StarName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;ziweiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 紫微</span>
-    <span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天机</span>
-    <span class="s2">&quot;taiyangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 太阳</span>
-    <span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>  <span class="c1"># 武曲</span>
-    <span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天同</span>
-    <span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
-    <span class="s2">&quot;tianfuMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天府</span>
-    <span class="s2">&quot;taiyinMaj&quot;</span><span class="p">,</span>  <span class="c1"># 太阴</span>
-    <span class="s2">&quot;tanlangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
-    <span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 巨门</span>
-    <span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天相</span>
-    <span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天梁</span>
-    <span class="s2">&quot;qishaMaj&quot;</span><span class="p">,</span>  <span class="c1"># 七杀</span>
-    <span class="s2">&quot;pojunMaj&quot;</span><span class="p">,</span>  <span class="c1"># 破军</span>
+    <span class="s2">"ziweiMaj"</span><span class="p">,</span>  <span class="c1"># 紫微</span>
+    <span class="s2">"tianjiMaj"</span><span class="p">,</span>  <span class="c1"># 天机</span>
+    <span class="s2">"taiyangMaj"</span><span class="p">,</span>  <span class="c1"># 太阳</span>
+    <span class="s2">"wuquMaj"</span><span class="p">,</span>  <span class="c1"># 武曲</span>
+    <span class="s2">"tiantongMaj"</span><span class="p">,</span>  <span class="c1"># 天同</span>
+    <span class="s2">"lianzhenMaj"</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
+    <span class="s2">"tianfuMaj"</span><span class="p">,</span>  <span class="c1"># 天府</span>
+    <span class="s2">"taiyinMaj"</span><span class="p">,</span>  <span class="c1"># 太阴</span>
+    <span class="s2">"tanlangMaj"</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
+    <span class="s2">"jumenMaj"</span><span class="p">,</span>  <span class="c1"># 巨门</span>
+    <span class="s2">"tianxiangMaj"</span><span class="p">,</span>  <span class="c1"># 天相</span>
+    <span class="s2">"tianliangMaj"</span><span class="p">,</span>  <span class="c1"># 天梁</span>
+    <span class="s2">"qishaMaj"</span><span class="p">,</span>  <span class="c1"># 七杀</span>
+    <span class="s2">"pojunMaj"</span><span class="p">,</span>  <span class="c1"># 破军</span>
 <span class="p">]</span>
 
 
@@ -214,20 +214,20 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">MINOR_STARS</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">StarName</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;zuofuMin&quot;</span><span class="p">,</span>  <span class="c1"># 左辅</span>
-    <span class="s2">&quot;youbiMin&quot;</span><span class="p">,</span>  <span class="c1"># 右弼</span>
-    <span class="s2">&quot;wenchangMin&quot;</span><span class="p">,</span>  <span class="c1"># 文昌</span>
-    <span class="s2">&quot;wenquMin&quot;</span><span class="p">,</span>  <span class="c1"># 文曲</span>
-    <span class="s2">&quot;tiankuiMin&quot;</span><span class="p">,</span>  <span class="c1"># 天魁</span>
-    <span class="s2">&quot;tianyueMin&quot;</span><span class="p">,</span>  <span class="c1"># 天钺</span>
-    <span class="s2">&quot;huoxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 火星</span>
-    <span class="s2">&quot;lingxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 铃星</span>
-    <span class="s2">&quot;dikongMin&quot;</span><span class="p">,</span>  <span class="c1"># 地空</span>
-    <span class="s2">&quot;dijieMin&quot;</span><span class="p">,</span>  <span class="c1"># 地劫</span>
-    <span class="s2">&quot;lucunMin&quot;</span><span class="p">,</span>  <span class="c1"># 禄存</span>
-    <span class="s2">&quot;qingyangMin&quot;</span><span class="p">,</span>  <span class="c1"># 擎羊</span>
-    <span class="s2">&quot;tuoluoMin&quot;</span><span class="p">,</span>  <span class="c1"># 陀罗</span>
-    <span class="s2">&quot;tianmaMin&quot;</span><span class="p">,</span>  <span class="c1"># 天马</span>
+    <span class="s2">"zuofuMin"</span><span class="p">,</span>  <span class="c1"># 左辅</span>
+    <span class="s2">"youbiMin"</span><span class="p">,</span>  <span class="c1"># 右弼</span>
+    <span class="s2">"wenchangMin"</span><span class="p">,</span>  <span class="c1"># 文昌</span>
+    <span class="s2">"wenquMin"</span><span class="p">,</span>  <span class="c1"># 文曲</span>
+    <span class="s2">"tiankuiMin"</span><span class="p">,</span>  <span class="c1"># 天魁</span>
+    <span class="s2">"tianyueMin"</span><span class="p">,</span>  <span class="c1"># 天钺</span>
+    <span class="s2">"huoxingMin"</span><span class="p">,</span>  <span class="c1"># 火星</span>
+    <span class="s2">"lingxingMin"</span><span class="p">,</span>  <span class="c1"># 铃星</span>
+    <span class="s2">"dikongMin"</span><span class="p">,</span>  <span class="c1"># 地空</span>
+    <span class="s2">"dijieMin"</span><span class="p">,</span>  <span class="c1"># 地劫</span>
+    <span class="s2">"lucunMin"</span><span class="p">,</span>  <span class="c1"># 禄存</span>
+    <span class="s2">"qingyangMin"</span><span class="p">,</span>  <span class="c1"># 擎羊</span>
+    <span class="s2">"tuoluoMin"</span><span class="p">,</span>  <span class="c1"># 陀罗</span>
+    <span class="s2">"tianmaMin"</span><span class="p">,</span>  <span class="c1"># 天马</span>
 <span class="p">]</span>
 
 
@@ -235,7 +235,7 @@
 <span class="c1"># Mutagenesis (四化)</span>
 <span class="c1"># ============================================================================</span>
 
-<span class="n">MUTAGEN</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;禄&quot;</span><span class="p">,</span> <span class="s2">&quot;权&quot;</span><span class="p">,</span> <span class="s2">&quot;科&quot;</span><span class="p">,</span> <span class="s2">&quot;忌&quot;</span><span class="p">]</span>
+<span class="n">MUTAGEN</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"禄"</span><span class="p">,</span> <span class="s2">"权"</span><span class="p">,</span> <span class="s2">"科"</span><span class="p">,</span> <span class="s2">"忌"</span><span class="p">]</span>
 
 
 <span class="c1"># ============================================================================</span>
@@ -244,30 +244,30 @@
 
 <span class="c1"># 紫微星系（逆行）</span>
 <span class="n">ZIWEI_GROUP</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;ziweiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 0 紫微</span>
-    <span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 1 天机</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 2 空</span>
-    <span class="s2">&quot;taiyangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 3 太阳</span>
-    <span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>  <span class="c1"># 4 武曲</span>
-    <span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>  <span class="c1"># 5 天同</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 6 空</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 7 空</span>
-    <span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 8 廉贞</span>
+    <span class="s2">"ziweiMaj"</span><span class="p">,</span>  <span class="c1"># 0 紫微</span>
+    <span class="s2">"tianjiMaj"</span><span class="p">,</span>  <span class="c1"># 1 天机</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 2 空</span>
+    <span class="s2">"taiyangMaj"</span><span class="p">,</span>  <span class="c1"># 3 太阳</span>
+    <span class="s2">"wuquMaj"</span><span class="p">,</span>  <span class="c1"># 4 武曲</span>
+    <span class="s2">"tiantongMaj"</span><span class="p">,</span>  <span class="c1"># 5 天同</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 6 空</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 7 空</span>
+    <span class="s2">"lianzhenMaj"</span><span class="p">,</span>  <span class="c1"># 8 廉贞</span>
 <span class="p">]</span>
 
 <span class="c1"># 天府星系（顺行）</span>
 <span class="n">TIANFU_GROUP</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;tianfuMaj&quot;</span><span class="p">,</span>  <span class="c1"># 0 天府</span>
-    <span class="s2">&quot;taiyinMaj&quot;</span><span class="p">,</span>  <span class="c1"># 1 太阴</span>
-    <span class="s2">&quot;tanlangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 2 贪狼</span>
-    <span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 3 巨门</span>
-    <span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 4 天相</span>
-    <span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 5 天梁</span>
-    <span class="s2">&quot;qishaMaj&quot;</span><span class="p">,</span>  <span class="c1"># 6 七杀</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 7 空</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 8 空</span>
-    <span class="s2">&quot;&quot;</span><span class="p">,</span>  <span class="c1"># 9 空</span>
-    <span class="s2">&quot;pojunMaj&quot;</span><span class="p">,</span>  <span class="c1"># 10 破军</span>
+    <span class="s2">"tianfuMaj"</span><span class="p">,</span>  <span class="c1"># 0 天府</span>
+    <span class="s2">"taiyinMaj"</span><span class="p">,</span>  <span class="c1"># 1 太阴</span>
+    <span class="s2">"tanlangMaj"</span><span class="p">,</span>  <span class="c1"># 2 贪狼</span>
+    <span class="s2">"jumenMaj"</span><span class="p">,</span>  <span class="c1"># 3 巨门</span>
+    <span class="s2">"tianxiangMaj"</span><span class="p">,</span>  <span class="c1"># 4 天相</span>
+    <span class="s2">"tianliangMaj"</span><span class="p">,</span>  <span class="c1"># 5 天梁</span>
+    <span class="s2">"qishaMaj"</span><span class="p">,</span>  <span class="c1"># 6 七杀</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 7 空</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 8 空</span>
+    <span class="s2">""</span><span class="p">,</span>  <span class="c1"># 9 空</span>
+    <span class="s2">"pojunMaj"</span><span class="p">,</span>  <span class="c1"># 10 破军</span>
 <span class="p">]</span>
 
 
@@ -277,16 +277,16 @@
 <span class="c1"># 年上起月法：甲己之年丙作首</span>
 
 <span class="n">TIGER_RULE</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">HeavenlyStemName</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 甲己之年丙作首</span>
-    <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 乙庚之岁戊为头</span>
-    <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丙辛之岁庚寅上</span>
-    <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丁壬壬寅顺水流</span>
-    <span class="s2">&quot;renHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 戊癸甲寅为岁首</span>
-    <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>
+    <span class="s2">"jiaHeavenly"</span><span class="p">:</span> <span class="s2">"bingHeavenly"</span><span class="p">,</span>  <span class="c1"># 甲己之年丙作首</span>
+    <span class="s2">"jiHeavenly"</span><span class="p">:</span> <span class="s2">"bingHeavenly"</span><span class="p">,</span>
+    <span class="s2">"yiHeavenly"</span><span class="p">:</span> <span class="s2">"wuHeavenly"</span><span class="p">,</span>  <span class="c1"># 乙庚之岁戊为头</span>
+    <span class="s2">"gengHeavenly"</span><span class="p">:</span> <span class="s2">"wuHeavenly"</span><span class="p">,</span>
+    <span class="s2">"bingHeavenly"</span><span class="p">:</span> <span class="s2">"gengHeavenly"</span><span class="p">,</span>  <span class="c1"># 丙辛之岁庚寅上</span>
+    <span class="s2">"xinHeavenly"</span><span class="p">:</span> <span class="s2">"gengHeavenly"</span><span class="p">,</span>
+    <span class="s2">"dingHeavenly"</span><span class="p">:</span> <span class="s2">"renHeavenly"</span><span class="p">,</span>  <span class="c1"># 丁壬壬寅顺水流</span>
+    <span class="s2">"renHeavenly"</span><span class="p">:</span> <span class="s2">"renHeavenly"</span><span class="p">,</span>
+    <span class="s2">"wuHeavenly"</span><span class="p">:</span> <span class="s2">"jiaHeavenly"</span><span class="p">,</span>  <span class="c1"># 戊癸甲寅为岁首</span>
+    <span class="s2">"guiHeavenly"</span><span class="p">:</span> <span class="s2">"jiaHeavenly"</span><span class="p">,</span>
 <span class="p">}</span>
 
 
@@ -296,16 +296,16 @@
 <span class="c1"># 日上起时法：甲己还加甲</span>
 
 <span class="n">RAT_RULE</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">HeavenlyStemName</span><span class="p">,</span> <span class="n">HeavenlyStemName</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 甲己还加甲</span>
-    <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 乙庚丙作初</span>
-    <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丙辛从戊起</span>
-    <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丁壬庚子居</span>
-    <span class="s2">&quot;renHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 戊癸何方发？壬子是真途</span>
-    <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">:</span> <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>
+    <span class="s2">"jiaHeavenly"</span><span class="p">:</span> <span class="s2">"jiaHeavenly"</span><span class="p">,</span>  <span class="c1"># 甲己还加甲</span>
+    <span class="s2">"jiHeavenly"</span><span class="p">:</span> <span class="s2">"jiaHeavenly"</span><span class="p">,</span>
+    <span class="s2">"yiHeavenly"</span><span class="p">:</span> <span class="s2">"bingHeavenly"</span><span class="p">,</span>  <span class="c1"># 乙庚丙作初</span>
+    <span class="s2">"gengHeavenly"</span><span class="p">:</span> <span class="s2">"bingHeavenly"</span><span class="p">,</span>
+    <span class="s2">"bingHeavenly"</span><span class="p">:</span> <span class="s2">"wuHeavenly"</span><span class="p">,</span>  <span class="c1"># 丙辛从戊起</span>
+    <span class="s2">"xinHeavenly"</span><span class="p">:</span> <span class="s2">"wuHeavenly"</span><span class="p">,</span>
+    <span class="s2">"dingHeavenly"</span><span class="p">:</span> <span class="s2">"gengHeavenly"</span><span class="p">,</span>  <span class="c1"># 丁壬庚子居</span>
+    <span class="s2">"renHeavenly"</span><span class="p">:</span> <span class="s2">"gengHeavenly"</span><span class="p">,</span>
+    <span class="s2">"wuHeavenly"</span><span class="p">:</span> <span class="s2">"renHeavenly"</span><span class="p">,</span>  <span class="c1"># 戊癸何方发？壬子是真途</span>
+    <span class="s2">"guiHeavenly"</span><span class="p">:</span> <span class="s2">"renHeavenly"</span><span class="p">,</span>
 <span class="p">}</span>
 
 
@@ -317,7 +317,7 @@
 <div class="viewcode-block" id="fix_index">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.constants.fix_index">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fix_index</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    修正索引到 0-11 范围内</span>
 
 <span class="sd">    Args:</span>
@@ -326,7 +326,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        修正后的索引 (0 到 total-1)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">index</span> <span class="o">%</span> <span class="n">total</span></div>
 
 
@@ -334,7 +334,7 @@
 <div class="viewcode-block" id="get_opposite_index">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.constants.get_opposite_index">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_opposite_index</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取对宫索引</span>
 
 <span class="sd">    Args:</span>
@@ -342,7 +342,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        对宫索引 (0-11)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">6</span><span class="p">)</span></div>
 
 
@@ -350,7 +350,7 @@
 <div class="viewcode-block" id="get_surrounded_indices">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.constants.get_surrounded_indices">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_surrounded_indices</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取三方四正的索引</span>
 
 <span class="sd">    Args:</span>
@@ -358,12 +358,12 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        包含 target, opposite, wealth, career 的字典</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="n">index</span><span class="p">,</span>
-        <span class="s2">&quot;opposite&quot;</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">6</span><span class="p">),</span>  <span class="c1"># 对宫</span>
-        <span class="s2">&quot;wealth&quot;</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">8</span><span class="p">),</span>  <span class="c1"># 财帛位</span>
-        <span class="s2">&quot;career&quot;</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">4</span><span class="p">),</span>  <span class="c1"># 官禄位</span>
+        <span class="s2">"target"</span><span class="p">:</span> <span class="n">index</span><span class="p">,</span>
+        <span class="s2">"opposite"</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">6</span><span class="p">),</span>  <span class="c1"># 对宫</span>
+        <span class="s2">"wealth"</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">8</span><span class="p">),</span>  <span class="c1"># 财帛位</span>
+        <span class="s2">"career"</span><span class="p">:</span> <span class="n">fix_index</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">4</span><span class="p">),</span>  <span class="c1"># 官禄位</span>
     <span class="p">}</span></div>
 
 </pre></div>

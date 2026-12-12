@@ -73,12 +73,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.data.types</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Core type definitions for iztro-py</span>
 
 <span class="sd">This module defines all the type aliases, enums, and data structures used throughout the library.</span>
 <span class="sd">Based on the original TypeScript definitions from iztro.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
@@ -87,78 +87,78 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_translate_name</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    翻译名称的辅助函数</span>
 <span class="sd">    延迟导入 i18n 模块以避免循环依赖</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">t</span>
 
     <span class="c1"># 尝试多个可能的键</span>
     <span class="c1"># 1. 直接作为星曜名称</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span>
-        <span class="s2">&quot;ziweiMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;taiyangMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianfuMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;taiyinMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tanlangMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;qishaMaj&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;pojunMaj&quot;</span><span class="p">,</span>
+        <span class="s2">"ziweiMaj"</span><span class="p">,</span>
+        <span class="s2">"tianjiMaj"</span><span class="p">,</span>
+        <span class="s2">"taiyangMaj"</span><span class="p">,</span>
+        <span class="s2">"wuquMaj"</span><span class="p">,</span>
+        <span class="s2">"tiantongMaj"</span><span class="p">,</span>
+        <span class="s2">"lianzhenMaj"</span><span class="p">,</span>
+        <span class="s2">"tianfuMaj"</span><span class="p">,</span>
+        <span class="s2">"taiyinMaj"</span><span class="p">,</span>
+        <span class="s2">"tanlangMaj"</span><span class="p">,</span>
+        <span class="s2">"jumenMaj"</span><span class="p">,</span>
+        <span class="s2">"tianxiangMaj"</span><span class="p">,</span>
+        <span class="s2">"tianliangMaj"</span><span class="p">,</span>
+        <span class="s2">"qishaMaj"</span><span class="p">,</span>
+        <span class="s2">"pojunMaj"</span><span class="p">,</span>
     <span class="p">]:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;stars.major.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stars.major.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span>
-        <span class="s2">&quot;zuofuMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;youbiMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wenchangMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wenquMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tiankuiMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianyueMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;huoxingMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;lingxingMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;dikongMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;dijieMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;lucunMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;qingyangMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tuoluoMin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;tianmaMin&quot;</span><span class="p">,</span>
+        <span class="s2">"zuofuMin"</span><span class="p">,</span>
+        <span class="s2">"youbiMin"</span><span class="p">,</span>
+        <span class="s2">"wenchangMin"</span><span class="p">,</span>
+        <span class="s2">"wenquMin"</span><span class="p">,</span>
+        <span class="s2">"tiankuiMin"</span><span class="p">,</span>
+        <span class="s2">"tianyueMin"</span><span class="p">,</span>
+        <span class="s2">"huoxingMin"</span><span class="p">,</span>
+        <span class="s2">"lingxingMin"</span><span class="p">,</span>
+        <span class="s2">"dikongMin"</span><span class="p">,</span>
+        <span class="s2">"dijieMin"</span><span class="p">,</span>
+        <span class="s2">"lucunMin"</span><span class="p">,</span>
+        <span class="s2">"qingyangMin"</span><span class="p">,</span>
+        <span class="s2">"tuoluoMin"</span><span class="p">,</span>
+        <span class="s2">"tianmaMin"</span><span class="p">,</span>
     <span class="p">]:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;stars.minor.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stars.minor.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="c1"># 2. 作为宫位名称</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span>
-        <span class="s2">&quot;soulPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;parentsPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;spiritPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;propertyPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;careerPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;friendsPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;surfacePalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;healthPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wealthPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;childrenPalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;spousePalace&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;siblingsPalace&quot;</span><span class="p">,</span>
+        <span class="s2">"soulPalace"</span><span class="p">,</span>
+        <span class="s2">"parentsPalace"</span><span class="p">,</span>
+        <span class="s2">"spiritPalace"</span><span class="p">,</span>
+        <span class="s2">"propertyPalace"</span><span class="p">,</span>
+        <span class="s2">"careerPalace"</span><span class="p">,</span>
+        <span class="s2">"friendsPalace"</span><span class="p">,</span>
+        <span class="s2">"surfacePalace"</span><span class="p">,</span>
+        <span class="s2">"healthPalace"</span><span class="p">,</span>
+        <span class="s2">"wealthPalace"</span><span class="p">,</span>
+        <span class="s2">"childrenPalace"</span><span class="p">,</span>
+        <span class="s2">"spousePalace"</span><span class="p">,</span>
+        <span class="s2">"siblingsPalace"</span><span class="p">,</span>
     <span class="p">]:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;palaces.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"palaces.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="c1"># 3. 作为天干</span>
-    <span class="k">if</span> <span class="s2">&quot;Heavenly&quot;</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;heavenlyStem.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"Heavenly"</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"heavenlyStem.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="c1"># 4. 作为地支</span>
-    <span class="k">if</span> <span class="s2">&quot;Earthly&quot;</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;earthlyBranch.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"Earthly"</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"earthlyBranch.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="c1"># 5. 作为时辰</span>
-    <span class="k">if</span> <span class="s2">&quot;Hour&quot;</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;time.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"Hour"</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"time.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
 
     <span class="c1"># 默认返回原值</span>
     <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
@@ -168,14 +168,14 @@
 <span class="c1"># Basic Type Aliases</span>
 <span class="c1"># ============================================================================</span>
 
-<span class="n">Language</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;en-US&quot;</span><span class="p">,</span> <span class="s2">&quot;ja-JP&quot;</span><span class="p">,</span> <span class="s2">&quot;ko-KR&quot;</span><span class="p">,</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span> <span class="s2">&quot;zh-TW&quot;</span><span class="p">,</span> <span class="s2">&quot;vi-VN&quot;</span><span class="p">]</span>
-<span class="n">YinYang</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span> <span class="s2">&quot;阳&quot;</span><span class="p">]</span>
-<span class="n">FiveElements</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;木&quot;</span><span class="p">,</span> <span class="s2">&quot;金&quot;</span><span class="p">,</span> <span class="s2">&quot;水&quot;</span><span class="p">,</span> <span class="s2">&quot;火&quot;</span><span class="p">,</span> <span class="s2">&quot;土&quot;</span><span class="p">]</span>
-<span class="n">GenderName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;男&quot;</span><span class="p">,</span> <span class="s2">&quot;女&quot;</span><span class="p">]</span>
-<span class="n">Mutagen</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;禄&quot;</span><span class="p">,</span> <span class="s2">&quot;权&quot;</span><span class="p">,</span> <span class="s2">&quot;科&quot;</span><span class="p">,</span> <span class="s2">&quot;忌&quot;</span><span class="p">]</span>
-<span class="n">Brightness</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;庙&quot;</span><span class="p">,</span> <span class="s2">&quot;旺&quot;</span><span class="p">,</span> <span class="s2">&quot;得&quot;</span><span class="p">,</span> <span class="s2">&quot;利&quot;</span><span class="p">,</span> <span class="s2">&quot;平&quot;</span><span class="p">,</span> <span class="s2">&quot;不&quot;</span><span class="p">,</span> <span class="s2">&quot;陷&quot;</span><span class="p">]</span>
-<span class="n">Scope</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;origin&quot;</span><span class="p">,</span> <span class="s2">&quot;decadal&quot;</span><span class="p">,</span> <span class="s2">&quot;yearly&quot;</span><span class="p">,</span> <span class="s2">&quot;monthly&quot;</span><span class="p">,</span> <span class="s2">&quot;daily&quot;</span><span class="p">,</span> <span class="s2">&quot;hourly&quot;</span><span class="p">]</span>
-<span class="n">StarType</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;major&quot;</span><span class="p">,</span> <span class="s2">&quot;soft&quot;</span><span class="p">,</span> <span class="s2">&quot;tough&quot;</span><span class="p">,</span> <span class="s2">&quot;adjective&quot;</span><span class="p">,</span> <span class="s2">&quot;flower&quot;</span><span class="p">,</span> <span class="s2">&quot;helper&quot;</span><span class="p">,</span> <span class="s2">&quot;lucun&quot;</span><span class="p">,</span> <span class="s2">&quot;tianma&quot;</span><span class="p">]</span>
+<span class="n">Language</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"en-US"</span><span class="p">,</span> <span class="s2">"ja-JP"</span><span class="p">,</span> <span class="s2">"ko-KR"</span><span class="p">,</span> <span class="s2">"zh-CN"</span><span class="p">,</span> <span class="s2">"zh-TW"</span><span class="p">,</span> <span class="s2">"vi-VN"</span><span class="p">]</span>
+<span class="n">YinYang</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"阴"</span><span class="p">,</span> <span class="s2">"阳"</span><span class="p">]</span>
+<span class="n">FiveElements</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"木"</span><span class="p">,</span> <span class="s2">"金"</span><span class="p">,</span> <span class="s2">"水"</span><span class="p">,</span> <span class="s2">"火"</span><span class="p">,</span> <span class="s2">"土"</span><span class="p">]</span>
+<span class="n">GenderName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"男"</span><span class="p">,</span> <span class="s2">"女"</span><span class="p">]</span>
+<span class="n">Mutagen</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"禄"</span><span class="p">,</span> <span class="s2">"权"</span><span class="p">,</span> <span class="s2">"科"</span><span class="p">,</span> <span class="s2">"忌"</span><span class="p">]</span>
+<span class="n">Brightness</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"庙"</span><span class="p">,</span> <span class="s2">"旺"</span><span class="p">,</span> <span class="s2">"得"</span><span class="p">,</span> <span class="s2">"利"</span><span class="p">,</span> <span class="s2">"平"</span><span class="p">,</span> <span class="s2">"不"</span><span class="p">,</span> <span class="s2">"陷"</span><span class="p">]</span>
+<span class="n">Scope</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"origin"</span><span class="p">,</span> <span class="s2">"decadal"</span><span class="p">,</span> <span class="s2">"yearly"</span><span class="p">,</span> <span class="s2">"monthly"</span><span class="p">,</span> <span class="s2">"daily"</span><span class="p">,</span> <span class="s2">"hourly"</span><span class="p">]</span>
+<span class="n">StarType</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"major"</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">,</span> <span class="s2">"tough"</span><span class="p">,</span> <span class="s2">"adjective"</span><span class="p">,</span> <span class="s2">"flower"</span><span class="p">,</span> <span class="s2">"helper"</span><span class="p">,</span> <span class="s2">"lucun"</span><span class="p">,</span> <span class="s2">"tianma"</span><span class="p">]</span>
 
 
 <span class="c1"># ============================================================================</span>
@@ -183,19 +183,19 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">ChineseTime</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;earlyRatHour&quot;</span><span class="p">,</span>  <span class="c1"># 早子时 00:00~01:00</span>
-    <span class="s2">&quot;oxHour&quot;</span><span class="p">,</span>  <span class="c1"># 丑时 01:00~03:00</span>
-    <span class="s2">&quot;tigerHour&quot;</span><span class="p">,</span>  <span class="c1"># 寅时 03:00~05:00</span>
-    <span class="s2">&quot;rabbitHour&quot;</span><span class="p">,</span>  <span class="c1"># 卯时 05:00~07:00</span>
-    <span class="s2">&quot;dragonHour&quot;</span><span class="p">,</span>  <span class="c1"># 辰时 07:00~09:00</span>
-    <span class="s2">&quot;snakeHour&quot;</span><span class="p">,</span>  <span class="c1"># 巳时 09:00~11:00</span>
-    <span class="s2">&quot;horseHour&quot;</span><span class="p">,</span>  <span class="c1"># 午时 11:00~13:00</span>
-    <span class="s2">&quot;goatHour&quot;</span><span class="p">,</span>  <span class="c1"># 未时 13:00~15:00</span>
-    <span class="s2">&quot;monkeyHour&quot;</span><span class="p">,</span>  <span class="c1"># 申时 15:00~17:00</span>
-    <span class="s2">&quot;roosterHour&quot;</span><span class="p">,</span>  <span class="c1"># 酉时 17:00~19:00</span>
-    <span class="s2">&quot;dogHour&quot;</span><span class="p">,</span>  <span class="c1"># 戌时 19:00~21:00</span>
-    <span class="s2">&quot;pigHour&quot;</span><span class="p">,</span>  <span class="c1"># 亥时 21:00~23:00</span>
-    <span class="s2">&quot;lateRatHour&quot;</span><span class="p">,</span>  <span class="c1"># 晚子时 23:00~00:00</span>
+    <span class="s2">"earlyRatHour"</span><span class="p">,</span>  <span class="c1"># 早子时 00:00~01:00</span>
+    <span class="s2">"oxHour"</span><span class="p">,</span>  <span class="c1"># 丑时 01:00~03:00</span>
+    <span class="s2">"tigerHour"</span><span class="p">,</span>  <span class="c1"># 寅时 03:00~05:00</span>
+    <span class="s2">"rabbitHour"</span><span class="p">,</span>  <span class="c1"># 卯时 05:00~07:00</span>
+    <span class="s2">"dragonHour"</span><span class="p">,</span>  <span class="c1"># 辰时 07:00~09:00</span>
+    <span class="s2">"snakeHour"</span><span class="p">,</span>  <span class="c1"># 巳时 09:00~11:00</span>
+    <span class="s2">"horseHour"</span><span class="p">,</span>  <span class="c1"># 午时 11:00~13:00</span>
+    <span class="s2">"goatHour"</span><span class="p">,</span>  <span class="c1"># 未时 13:00~15:00</span>
+    <span class="s2">"monkeyHour"</span><span class="p">,</span>  <span class="c1"># 申时 15:00~17:00</span>
+    <span class="s2">"roosterHour"</span><span class="p">,</span>  <span class="c1"># 酉时 17:00~19:00</span>
+    <span class="s2">"dogHour"</span><span class="p">,</span>  <span class="c1"># 戌时 19:00~21:00</span>
+    <span class="s2">"pigHour"</span><span class="p">,</span>  <span class="c1"># 亥时 21:00~23:00</span>
+    <span class="s2">"lateRatHour"</span><span class="p">,</span>  <span class="c1"># 晚子时 23:00~00:00</span>
 <span class="p">]</span>
 
 
@@ -204,16 +204,16 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">HeavenlyStemName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;jiaHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 甲</span>
-    <span class="s2">&quot;yiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 乙</span>
-    <span class="s2">&quot;bingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丙</span>
-    <span class="s2">&quot;dingHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 丁</span>
-    <span class="s2">&quot;wuHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 戊</span>
-    <span class="s2">&quot;jiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 己</span>
-    <span class="s2">&quot;gengHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 庚</span>
-    <span class="s2">&quot;xinHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 辛</span>
-    <span class="s2">&quot;renHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 壬</span>
-    <span class="s2">&quot;guiHeavenly&quot;</span><span class="p">,</span>  <span class="c1"># 癸</span>
+    <span class="s2">"jiaHeavenly"</span><span class="p">,</span>  <span class="c1"># 甲</span>
+    <span class="s2">"yiHeavenly"</span><span class="p">,</span>  <span class="c1"># 乙</span>
+    <span class="s2">"bingHeavenly"</span><span class="p">,</span>  <span class="c1"># 丙</span>
+    <span class="s2">"dingHeavenly"</span><span class="p">,</span>  <span class="c1"># 丁</span>
+    <span class="s2">"wuHeavenly"</span><span class="p">,</span>  <span class="c1"># 戊</span>
+    <span class="s2">"jiHeavenly"</span><span class="p">,</span>  <span class="c1"># 己</span>
+    <span class="s2">"gengHeavenly"</span><span class="p">,</span>  <span class="c1"># 庚</span>
+    <span class="s2">"xinHeavenly"</span><span class="p">,</span>  <span class="c1"># 辛</span>
+    <span class="s2">"renHeavenly"</span><span class="p">,</span>  <span class="c1"># 壬</span>
+    <span class="s2">"guiHeavenly"</span><span class="p">,</span>  <span class="c1"># 癸</span>
 <span class="p">]</span>
 
 
@@ -222,18 +222,18 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">EarthlyBranchName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;ziEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 子</span>
-    <span class="s2">&quot;chouEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 丑</span>
-    <span class="s2">&quot;yinEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 寅</span>
-    <span class="s2">&quot;maoEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 卯</span>
-    <span class="s2">&quot;chenEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 辰</span>
-    <span class="s2">&quot;siEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 巳</span>
-    <span class="s2">&quot;wuEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 午</span>
-    <span class="s2">&quot;weiEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 未</span>
-    <span class="s2">&quot;shenEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 申</span>
-    <span class="s2">&quot;youEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 酉</span>
-    <span class="s2">&quot;xuEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 戌</span>
-    <span class="s2">&quot;haiEarthly&quot;</span><span class="p">,</span>  <span class="c1"># 亥</span>
+    <span class="s2">"ziEarthly"</span><span class="p">,</span>  <span class="c1"># 子</span>
+    <span class="s2">"chouEarthly"</span><span class="p">,</span>  <span class="c1"># 丑</span>
+    <span class="s2">"yinEarthly"</span><span class="p">,</span>  <span class="c1"># 寅</span>
+    <span class="s2">"maoEarthly"</span><span class="p">,</span>  <span class="c1"># 卯</span>
+    <span class="s2">"chenEarthly"</span><span class="p">,</span>  <span class="c1"># 辰</span>
+    <span class="s2">"siEarthly"</span><span class="p">,</span>  <span class="c1"># 巳</span>
+    <span class="s2">"wuEarthly"</span><span class="p">,</span>  <span class="c1"># 午</span>
+    <span class="s2">"weiEarthly"</span><span class="p">,</span>  <span class="c1"># 未</span>
+    <span class="s2">"shenEarthly"</span><span class="p">,</span>  <span class="c1"># 申</span>
+    <span class="s2">"youEarthly"</span><span class="p">,</span>  <span class="c1"># 酉</span>
+    <span class="s2">"xuEarthly"</span><span class="p">,</span>  <span class="c1"># 戌</span>
+    <span class="s2">"haiEarthly"</span><span class="p">,</span>  <span class="c1"># 亥</span>
 <span class="p">]</span>
 
 
@@ -242,18 +242,18 @@
 <span class="c1"># ============================================================================</span>
 
 <span class="n">PalaceName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;soulPalace&quot;</span><span class="p">,</span>  <span class="c1"># 命宫</span>
-    <span class="s2">&quot;parentsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 父母宫</span>
-    <span class="s2">&quot;spiritPalace&quot;</span><span class="p">,</span>  <span class="c1"># 福德宫</span>
-    <span class="s2">&quot;propertyPalace&quot;</span><span class="p">,</span>  <span class="c1"># 田宅宫</span>
-    <span class="s2">&quot;careerPalace&quot;</span><span class="p">,</span>  <span class="c1"># 官禄宫</span>
-    <span class="s2">&quot;friendsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 奴仆宫（交友宫）</span>
-    <span class="s2">&quot;surfacePalace&quot;</span><span class="p">,</span>  <span class="c1"># 迁移宫</span>
-    <span class="s2">&quot;healthPalace&quot;</span><span class="p">,</span>  <span class="c1"># 疾厄宫</span>
-    <span class="s2">&quot;wealthPalace&quot;</span><span class="p">,</span>  <span class="c1"># 财帛宫</span>
-    <span class="s2">&quot;childrenPalace&quot;</span><span class="p">,</span>  <span class="c1"># 子女宫</span>
-    <span class="s2">&quot;spousePalace&quot;</span><span class="p">,</span>  <span class="c1"># 夫妻宫</span>
-    <span class="s2">&quot;siblingsPalace&quot;</span><span class="p">,</span>  <span class="c1"># 兄弟宫</span>
+    <span class="s2">"soulPalace"</span><span class="p">,</span>  <span class="c1"># 命宫</span>
+    <span class="s2">"parentsPalace"</span><span class="p">,</span>  <span class="c1"># 父母宫</span>
+    <span class="s2">"spiritPalace"</span><span class="p">,</span>  <span class="c1"># 福德宫</span>
+    <span class="s2">"propertyPalace"</span><span class="p">,</span>  <span class="c1"># 田宅宫</span>
+    <span class="s2">"careerPalace"</span><span class="p">,</span>  <span class="c1"># 官禄宫</span>
+    <span class="s2">"friendsPalace"</span><span class="p">,</span>  <span class="c1"># 奴仆宫（交友宫）</span>
+    <span class="s2">"surfacePalace"</span><span class="p">,</span>  <span class="c1"># 迁移宫</span>
+    <span class="s2">"healthPalace"</span><span class="p">,</span>  <span class="c1"># 疾厄宫</span>
+    <span class="s2">"wealthPalace"</span><span class="p">,</span>  <span class="c1"># 财帛宫</span>
+    <span class="s2">"childrenPalace"</span><span class="p">,</span>  <span class="c1"># 子女宫</span>
+    <span class="s2">"spousePalace"</span><span class="p">,</span>  <span class="c1"># 夫妻宫</span>
+    <span class="s2">"siblingsPalace"</span><span class="p">,</span>  <span class="c1"># 兄弟宫</span>
 <span class="p">]</span>
 
 
@@ -263,84 +263,84 @@
 
 <span class="c1"># Major stars (14 main stars)</span>
 <span class="n">MajorStarName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;ziweiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 紫微</span>
-    <span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天机</span>
-    <span class="s2">&quot;taiyangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 太阳</span>
-    <span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>  <span class="c1"># 武曲</span>
-    <span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天同</span>
-    <span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
-    <span class="s2">&quot;tianfuMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天府</span>
-    <span class="s2">&quot;taiyinMaj&quot;</span><span class="p">,</span>  <span class="c1"># 太阴</span>
-    <span class="s2">&quot;tanlangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
-    <span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 巨门</span>
-    <span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天相</span>
-    <span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天梁</span>
-    <span class="s2">&quot;qishaMaj&quot;</span><span class="p">,</span>  <span class="c1"># 七杀</span>
-    <span class="s2">&quot;pojunMaj&quot;</span><span class="p">,</span>  <span class="c1"># 破军</span>
+    <span class="s2">"ziweiMaj"</span><span class="p">,</span>  <span class="c1"># 紫微</span>
+    <span class="s2">"tianjiMaj"</span><span class="p">,</span>  <span class="c1"># 天机</span>
+    <span class="s2">"taiyangMaj"</span><span class="p">,</span>  <span class="c1"># 太阳</span>
+    <span class="s2">"wuquMaj"</span><span class="p">,</span>  <span class="c1"># 武曲</span>
+    <span class="s2">"tiantongMaj"</span><span class="p">,</span>  <span class="c1"># 天同</span>
+    <span class="s2">"lianzhenMaj"</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
+    <span class="s2">"tianfuMaj"</span><span class="p">,</span>  <span class="c1"># 天府</span>
+    <span class="s2">"taiyinMaj"</span><span class="p">,</span>  <span class="c1"># 太阴</span>
+    <span class="s2">"tanlangMaj"</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
+    <span class="s2">"jumenMaj"</span><span class="p">,</span>  <span class="c1"># 巨门</span>
+    <span class="s2">"tianxiangMaj"</span><span class="p">,</span>  <span class="c1"># 天相</span>
+    <span class="s2">"tianliangMaj"</span><span class="p">,</span>  <span class="c1"># 天梁</span>
+    <span class="s2">"qishaMaj"</span><span class="p">,</span>  <span class="c1"># 七杀</span>
+    <span class="s2">"pojunMaj"</span><span class="p">,</span>  <span class="c1"># 破军</span>
 <span class="p">]</span>
 
 <span class="c1"># Minor stars (auxiliary stars)</span>
 <span class="n">MinorStarName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;zuofuMin&quot;</span><span class="p">,</span>  <span class="c1"># 左辅</span>
-    <span class="s2">&quot;youbiMin&quot;</span><span class="p">,</span>  <span class="c1"># 右弼</span>
-    <span class="s2">&quot;wenchangMin&quot;</span><span class="p">,</span>  <span class="c1"># 文昌</span>
-    <span class="s2">&quot;wenquMin&quot;</span><span class="p">,</span>  <span class="c1"># 文曲</span>
-    <span class="s2">&quot;tiankuiMin&quot;</span><span class="p">,</span>  <span class="c1"># 天魁</span>
-    <span class="s2">&quot;tianyueMin&quot;</span><span class="p">,</span>  <span class="c1"># 天钺</span>
-    <span class="s2">&quot;huoxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 火星</span>
-    <span class="s2">&quot;lingxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 铃星</span>
-    <span class="s2">&quot;dikongMin&quot;</span><span class="p">,</span>  <span class="c1"># 地空</span>
-    <span class="s2">&quot;dijieMin&quot;</span><span class="p">,</span>  <span class="c1"># 地劫</span>
-    <span class="s2">&quot;lucunMin&quot;</span><span class="p">,</span>  <span class="c1"># 禄存</span>
-    <span class="s2">&quot;qingyangMin&quot;</span><span class="p">,</span>  <span class="c1"># 擎羊</span>
-    <span class="s2">&quot;tuoluoMin&quot;</span><span class="p">,</span>  <span class="c1"># 陀罗</span>
-    <span class="s2">&quot;tianmaMin&quot;</span><span class="p">,</span>  <span class="c1"># 天马</span>
+    <span class="s2">"zuofuMin"</span><span class="p">,</span>  <span class="c1"># 左辅</span>
+    <span class="s2">"youbiMin"</span><span class="p">,</span>  <span class="c1"># 右弼</span>
+    <span class="s2">"wenchangMin"</span><span class="p">,</span>  <span class="c1"># 文昌</span>
+    <span class="s2">"wenquMin"</span><span class="p">,</span>  <span class="c1"># 文曲</span>
+    <span class="s2">"tiankuiMin"</span><span class="p">,</span>  <span class="c1"># 天魁</span>
+    <span class="s2">"tianyueMin"</span><span class="p">,</span>  <span class="c1"># 天钺</span>
+    <span class="s2">"huoxingMin"</span><span class="p">,</span>  <span class="c1"># 火星</span>
+    <span class="s2">"lingxingMin"</span><span class="p">,</span>  <span class="c1"># 铃星</span>
+    <span class="s2">"dikongMin"</span><span class="p">,</span>  <span class="c1"># 地空</span>
+    <span class="s2">"dijieMin"</span><span class="p">,</span>  <span class="c1"># 地劫</span>
+    <span class="s2">"lucunMin"</span><span class="p">,</span>  <span class="c1"># 禄存</span>
+    <span class="s2">"qingyangMin"</span><span class="p">,</span>  <span class="c1"># 擎羊</span>
+    <span class="s2">"tuoluoMin"</span><span class="p">,</span>  <span class="c1"># 陀罗</span>
+    <span class="s2">"tianmaMin"</span><span class="p">,</span>  <span class="c1"># 天马</span>
 <span class="p">]</span>
 
 <span class="c1"># Adjective stars (杂耀)</span>
 <span class="n">AdjectiveStarName</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
-    <span class="s2">&quot;huagai&quot;</span><span class="p">,</span>  <span class="c1"># 华盖</span>
-    <span class="s2">&quot;xianchi&quot;</span><span class="p">,</span>  <span class="c1"># 咸池</span>
-    <span class="s2">&quot;guchen&quot;</span><span class="p">,</span>  <span class="c1"># 孤辰</span>
-    <span class="s2">&quot;guasu&quot;</span><span class="p">,</span>  <span class="c1"># 寡宿</span>
-    <span class="s2">&quot;tiancai&quot;</span><span class="p">,</span>  <span class="c1"># 天才</span>
-    <span class="s2">&quot;tianshou&quot;</span><span class="p">,</span>  <span class="c1"># 天寿</span>
-    <span class="s2">&quot;hongluan&quot;</span><span class="p">,</span>  <span class="c1"># 红鸾</span>
-    <span class="s2">&quot;tianxi&quot;</span><span class="p">,</span>  <span class="c1"># 天喜</span>
-    <span class="s2">&quot;tianxing&quot;</span><span class="p">,</span>  <span class="c1"># 天刑</span>
-    <span class="s2">&quot;tianyao&quot;</span><span class="p">,</span>  <span class="c1"># 天姚</span>
-    <span class="s2">&quot;jieshen&quot;</span><span class="p">,</span>  <span class="c1"># 解神</span>
-    <span class="s2">&quot;yinsha&quot;</span><span class="p">,</span>  <span class="c1"># 阴煞</span>
-    <span class="s2">&quot;tianguan&quot;</span><span class="p">,</span>  <span class="c1"># 天官</span>
-    <span class="s2">&quot;tianfuAdj&quot;</span><span class="p">,</span>  <span class="c1"># 天福</span>
-    <span class="s2">&quot;tianku&quot;</span><span class="p">,</span>  <span class="c1"># 天哭</span>
-    <span class="s2">&quot;tianxu&quot;</span><span class="p">,</span>  <span class="c1"># 天虚</span>
-    <span class="s2">&quot;longchi&quot;</span><span class="p">,</span>  <span class="c1"># 龙池</span>
-    <span class="s2">&quot;fengge&quot;</span><span class="p">,</span>  <span class="c1"># 凤阁</span>
-    <span class="s2">&quot;feilian&quot;</span><span class="p">,</span>  <span class="c1"># 蜚廉</span>
-    <span class="s2">&quot;posui&quot;</span><span class="p">,</span>  <span class="c1"># 破碎</span>
-    <span class="s2">&quot;tianchu&quot;</span><span class="p">,</span>  <span class="c1"># 天厨</span>
-    <span class="s2">&quot;santai&quot;</span><span class="p">,</span>  <span class="c1"># 三台</span>
-    <span class="s2">&quot;bazuo&quot;</span><span class="p">,</span>  <span class="c1"># 八座</span>
-    <span class="s2">&quot;enguang&quot;</span><span class="p">,</span>  <span class="c1"># 恩光</span>
-    <span class="s2">&quot;tiangui&quot;</span><span class="p">,</span>  <span class="c1"># 天贵</span>
-    <span class="s2">&quot;taifu&quot;</span><span class="p">,</span>  <span class="c1"># 台辅</span>
-    <span class="s2">&quot;fenggao&quot;</span><span class="p">,</span>  <span class="c1"># 封诰</span>
-    <span class="s2">&quot;tianwu&quot;</span><span class="p">,</span>  <span class="c1"># 天巫</span>
-    <span class="s2">&quot;tianyue&quot;</span><span class="p">,</span>  <span class="c1"># 天月</span>
-    <span class="s2">&quot;tiande&quot;</span><span class="p">,</span>  <span class="c1"># 天德</span>
-    <span class="s2">&quot;yuede&quot;</span><span class="p">,</span>  <span class="c1"># 月德</span>
-    <span class="s2">&quot;tiankong&quot;</span><span class="p">,</span>  <span class="c1"># 天空</span>
-    <span class="s2">&quot;xunkong&quot;</span><span class="p">,</span>  <span class="c1"># 旬空</span>
-    <span class="s2">&quot;jielu&quot;</span><span class="p">,</span>  <span class="c1"># 截路</span>
-    <span class="s2">&quot;kongwang&quot;</span><span class="p">,</span>  <span class="c1"># 空亡</span>
-    <span class="s2">&quot;longde&quot;</span><span class="p">,</span>  <span class="c1"># 龙德</span>
-    <span class="s2">&quot;jiekong&quot;</span><span class="p">,</span>  <span class="c1"># 截空</span>
-    <span class="s2">&quot;jieshaAdj&quot;</span><span class="p">,</span>  <span class="c1"># 劫煞</span>
-    <span class="s2">&quot;dahaoAdj&quot;</span><span class="p">,</span>  <span class="c1"># 大耗</span>
-    <span class="s2">&quot;tianshi&quot;</span><span class="p">,</span>  <span class="c1"># 天使</span>
-    <span class="s2">&quot;tianshang&quot;</span><span class="p">,</span>  <span class="c1"># 天伤</span>
-    <span class="s2">&quot;nianjie&quot;</span><span class="p">,</span>  <span class="c1"># 年解</span>
+    <span class="s2">"huagai"</span><span class="p">,</span>  <span class="c1"># 华盖</span>
+    <span class="s2">"xianchi"</span><span class="p">,</span>  <span class="c1"># 咸池</span>
+    <span class="s2">"guchen"</span><span class="p">,</span>  <span class="c1"># 孤辰</span>
+    <span class="s2">"guasu"</span><span class="p">,</span>  <span class="c1"># 寡宿</span>
+    <span class="s2">"tiancai"</span><span class="p">,</span>  <span class="c1"># 天才</span>
+    <span class="s2">"tianshou"</span><span class="p">,</span>  <span class="c1"># 天寿</span>
+    <span class="s2">"hongluan"</span><span class="p">,</span>  <span class="c1"># 红鸾</span>
+    <span class="s2">"tianxi"</span><span class="p">,</span>  <span class="c1"># 天喜</span>
+    <span class="s2">"tianxing"</span><span class="p">,</span>  <span class="c1"># 天刑</span>
+    <span class="s2">"tianyao"</span><span class="p">,</span>  <span class="c1"># 天姚</span>
+    <span class="s2">"jieshen"</span><span class="p">,</span>  <span class="c1"># 解神</span>
+    <span class="s2">"yinsha"</span><span class="p">,</span>  <span class="c1"># 阴煞</span>
+    <span class="s2">"tianguan"</span><span class="p">,</span>  <span class="c1"># 天官</span>
+    <span class="s2">"tianfuAdj"</span><span class="p">,</span>  <span class="c1"># 天福</span>
+    <span class="s2">"tianku"</span><span class="p">,</span>  <span class="c1"># 天哭</span>
+    <span class="s2">"tianxu"</span><span class="p">,</span>  <span class="c1"># 天虚</span>
+    <span class="s2">"longchi"</span><span class="p">,</span>  <span class="c1"># 龙池</span>
+    <span class="s2">"fengge"</span><span class="p">,</span>  <span class="c1"># 凤阁</span>
+    <span class="s2">"feilian"</span><span class="p">,</span>  <span class="c1"># 蜚廉</span>
+    <span class="s2">"posui"</span><span class="p">,</span>  <span class="c1"># 破碎</span>
+    <span class="s2">"tianchu"</span><span class="p">,</span>  <span class="c1"># 天厨</span>
+    <span class="s2">"santai"</span><span class="p">,</span>  <span class="c1"># 三台</span>
+    <span class="s2">"bazuo"</span><span class="p">,</span>  <span class="c1"># 八座</span>
+    <span class="s2">"enguang"</span><span class="p">,</span>  <span class="c1"># 恩光</span>
+    <span class="s2">"tiangui"</span><span class="p">,</span>  <span class="c1"># 天贵</span>
+    <span class="s2">"taifu"</span><span class="p">,</span>  <span class="c1"># 台辅</span>
+    <span class="s2">"fenggao"</span><span class="p">,</span>  <span class="c1"># 封诰</span>
+    <span class="s2">"tianwu"</span><span class="p">,</span>  <span class="c1"># 天巫</span>
+    <span class="s2">"tianyue"</span><span class="p">,</span>  <span class="c1"># 天月</span>
+    <span class="s2">"tiande"</span><span class="p">,</span>  <span class="c1"># 天德</span>
+    <span class="s2">"yuede"</span><span class="p">,</span>  <span class="c1"># 月德</span>
+    <span class="s2">"tiankong"</span><span class="p">,</span>  <span class="c1"># 天空</span>
+    <span class="s2">"xunkong"</span><span class="p">,</span>  <span class="c1"># 旬空</span>
+    <span class="s2">"jielu"</span><span class="p">,</span>  <span class="c1"># 截路</span>
+    <span class="s2">"kongwang"</span><span class="p">,</span>  <span class="c1"># 空亡</span>
+    <span class="s2">"longde"</span><span class="p">,</span>  <span class="c1"># 龙德</span>
+    <span class="s2">"jiekong"</span><span class="p">,</span>  <span class="c1"># 截空</span>
+    <span class="s2">"jieshaAdj"</span><span class="p">,</span>  <span class="c1"># 劫煞</span>
+    <span class="s2">"dahaoAdj"</span><span class="p">,</span>  <span class="c1"># 大耗</span>
+    <span class="s2">"tianshi"</span><span class="p">,</span>  <span class="c1"># 天使</span>
+    <span class="s2">"tianshang"</span><span class="p">,</span>  <span class="c1"># 天伤</span>
+    <span class="s2">"nianjie"</span><span class="p">,</span>  <span class="c1"># 年解</span>
 <span class="p">]</span>
 
 <span class="c1"># All star names</span>
@@ -355,7 +355,7 @@
 <div class="viewcode-block" id="FiveElementsClass">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.FiveElementsClass">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FiveElementsClass</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;五行局枚举&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""五行局枚举"""</span>
 
     <span class="n">WATER_2</span> <span class="o">=</span> <span class="mi">2</span>  <span class="c1"># 水二局</span>
     <span class="n">WOOD_3</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 木三局</span>
@@ -373,7 +373,7 @@
 <div class="viewcode-block" id="Star">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Star">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Star</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;星耀数据结构&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""星耀数据结构"""</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="n">StarName</span>
     <span class="nb">type</span><span class="p">:</span> <span class="n">StarType</span>
@@ -384,18 +384,18 @@
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Allow modification for mutagen/brightness</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_effective_language</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;解析实际使用的语言。</span>
+<span class="w">        </span><span class="sd">"""解析实际使用的语言。</span>
 
 <span class="sd">        基础数据模型没有星盘上下文，返回 None 表示回退到进程全局语言。</span>
 <span class="sd">        `FunctionalStar` / `FunctionalPalace` 会覆写本方法，改为取所属星盘的</span>
 <span class="sd">        `language`，这样多张不同语言的星盘并存时互不干扰。</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">lang</span>
 
 <div class="viewcode-block" id="Star.translate_name">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Star.translate_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">translate_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        翻译星曜名称</span>
 
 <span class="sd">        Args:</span>
@@ -404,14 +404,14 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            翻译后的星曜名称</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_translate_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_language</span><span class="p">(</span><span class="n">lang</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Star.translate_brightness">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Star.translate_brightness">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">translate_brightness</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        翻译亮度</span>
 
 <span class="sd">        Args:</span>
@@ -419,7 +419,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            翻译后的亮度，如无亮度则返回 None</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">brightness</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">lang</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_language</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span>
@@ -427,16 +427,16 @@
 
         <span class="c1"># 亮度直接就是中文，需要映射到英文键</span>
         <span class="n">brightness_map</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;庙&quot;</span><span class="p">:</span> <span class="s2">&quot;miao&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;旺&quot;</span><span class="p">:</span> <span class="s2">&quot;wang&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;得&quot;</span><span class="p">:</span> <span class="s2">&quot;de&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;利&quot;</span><span class="p">:</span> <span class="s2">&quot;li&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;平&quot;</span><span class="p">:</span> <span class="s2">&quot;ping&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;不&quot;</span><span class="p">:</span> <span class="s2">&quot;bu&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;陷&quot;</span><span class="p">:</span> <span class="s2">&quot;xian&quot;</span><span class="p">,</span>
+            <span class="s2">"庙"</span><span class="p">:</span> <span class="s2">"miao"</span><span class="p">,</span>
+            <span class="s2">"旺"</span><span class="p">:</span> <span class="s2">"wang"</span><span class="p">,</span>
+            <span class="s2">"得"</span><span class="p">:</span> <span class="s2">"de"</span><span class="p">,</span>
+            <span class="s2">"利"</span><span class="p">:</span> <span class="s2">"li"</span><span class="p">,</span>
+            <span class="s2">"平"</span><span class="p">:</span> <span class="s2">"ping"</span><span class="p">,</span>
+            <span class="s2">"不"</span><span class="p">:</span> <span class="s2">"bu"</span><span class="p">,</span>
+            <span class="s2">"陷"</span><span class="p">:</span> <span class="s2">"xian"</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">key</span> <span class="o">=</span> <span class="n">brightness_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brightness</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">brightness</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;brightness.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"brightness.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span></div>
 </div>
 
 
@@ -444,7 +444,7 @@
 <div class="viewcode-block" id="Decadal">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Decadal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Decadal</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;大限数据结构&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""大限数据结构"""</span>
 
     <span class="nb">range</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>  <span class="c1"># [起始年龄, 截止年龄]</span>
     <span class="n">heavenly_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span>
@@ -455,7 +455,7 @@
 <div class="viewcode-block" id="Palace">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Palace">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Palace</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;宫位数据结构&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""宫位数据结构"""</span>
 
     <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>  <span class="c1"># 宫位索引 0-11</span>
     <span class="n">name</span><span class="p">:</span> <span class="n">PalaceName</span>
@@ -476,13 +476,13 @@
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_effective_language</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;见 :meth:`Star._effective_language`。&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""见 :meth:`Star._effective_language`。"""</span>
         <span class="k">return</span> <span class="n">lang</span>
 
 <div class="viewcode-block" id="Palace.translate_name">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Palace.translate_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">translate_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        翻译宫位名称</span>
 
 <span class="sd">        Args:</span>
@@ -490,21 +490,21 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            翻译后的宫位名称</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_translate_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_language</span><span class="p">(</span><span class="n">lang</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Palace.translate_heavenly_stem">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Palace.translate_heavenly_stem">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">translate_heavenly_stem</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;翻译天干&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""翻译天干"""</span>
         <span class="k">return</span> <span class="n">_translate_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">heavenly_stem</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_language</span><span class="p">(</span><span class="n">lang</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Palace.translate_earthly_branch">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Palace.translate_earthly_branch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">translate_earthly_branch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;翻译地支&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""翻译地支"""</span>
         <span class="k">return</span> <span class="n">_translate_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">earthly_branch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_language</span><span class="p">(</span><span class="n">lang</span><span class="p">))</span></div>
 </div>
 
@@ -513,7 +513,7 @@
 <div class="viewcode-block" id="SoulAndBody">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.SoulAndBody">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SoulAndBody</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;命身宫定位数据&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""命身宫定位数据"""</span>
 
     <span class="n">soul_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>  <span class="c1"># 命宫索引</span>
     <span class="n">body_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>  <span class="c1"># 身宫索引</span>
@@ -525,7 +525,7 @@
 <div class="viewcode-block" id="LunarDate">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.LunarDate">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LunarDate</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;农历日期&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""农历日期"""</span>
 
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">month</span><span class="p">:</span> <span class="nb">int</span>
@@ -537,7 +537,7 @@
 <div class="viewcode-block" id="HeavenlyStemAndEarthlyBranchDate">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.HeavenlyStemAndEarthlyBranchDate">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HeavenlyStemAndEarthlyBranchDate</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;干支日期（四柱）&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""干支日期（四柱）"""</span>
 
     <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span>
     <span class="n">year_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span>
@@ -553,14 +553,14 @@
 <div class="viewcode-block" id="Astrolabe">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Astrolabe">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Astrolabe</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;星盘数据结构（基础版，不含方法）&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""星盘数据结构（基础版，不含方法）"""</span>
 
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span>
     <span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># YYYY-MM-DD</span>
     <span class="n">lunar_date</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 农历日期字符串</span>
     <span class="n">chinese_date</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 干支日期字符串</span>
     <span class="n">time</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 时辰中文名</span>
-    <span class="n">time_range</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 时间范围 如 &#39;11:00~13:00&#39;</span>
+    <span class="n">time_range</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 时间范围 如 '11:00~13:00'</span>
     <span class="n">sign</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 星座</span>
     <span class="n">zodiac</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 生肖</span>
     <span class="n">earthly_branch_of_soul_palace</span><span class="p">:</span> <span class="n">EarthlyBranchName</span>
@@ -571,7 +571,7 @@
     <span class="n">palaces</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Palace</span><span class="p">]</span>
 
     <span class="c1"># Language setting</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span>
 
     <span class="c1"># Raw values for internal use. `five_elements_class` above is a *localized</span>
     <span class="c1"># display string*; keeping the enum here means nothing has to reverse-parse</span>
@@ -586,7 +586,7 @@
 <div class="viewcode-block" id="Astrolabe.set_language">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Astrolabe.set_language">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_language</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Language</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        设置**本星盘**的输出语言</span>
 
 <span class="sd">        只影响这一张星盘：`palace.translate_name()` 等方法默认读取</span>
@@ -596,7 +596,7 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            lang: 目标语言代码</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">_load_locale</span>
 
         <span class="n">_load_locale</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span>
@@ -608,7 +608,7 @@
 <div class="viewcode-block" id="SurroundedPalaces">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.SurroundedPalaces">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SurroundedPalaces</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;三方四正宫位（本宫、对宫、财帛、官禄）&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""三方四正宫位（本宫、对宫、财帛、官禄）"""</span>
 
     <span class="n">target</span><span class="p">:</span> <span class="n">Palace</span>  <span class="c1"># 本宫</span>
     <span class="n">opposite</span><span class="p">:</span> <span class="n">Palace</span>  <span class="c1"># 对宫</span>
@@ -622,14 +622,14 @@
 <div class="viewcode-block" id="HoroscopeItem">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.HoroscopeItem">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HoroscopeItem</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;运限项</span>
+<span class="w">    </span><span class="sd">"""运限项</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        ``index`` 为 ``-1`` 表示**没有对应宫位**（虚岁不落在任何大限/小限区间，</span>
 <span class="sd">        例如查询出生之前的日期，或超过末个大限约 125 岁），与 iztro 行为一致。</span>
 <span class="sd">        此时 ``heavenly_stem`` / ``earthly_branch`` / ``mutagen`` 均为退化取值</span>
 <span class="sd">        （甲子及甲干四化），不具备实际含义——请先判断 ``index != -1``。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">ge</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
@@ -644,7 +644,7 @@
 <div class="viewcode-block" id="Horoscope">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Horoscope">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Horoscope</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;运限数据结构&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""运限数据结构"""</span>
 
     <span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">lunar_date</span><span class="p">:</span> <span class="nb">str</span>
@@ -666,30 +666,30 @@
 <div class="viewcode-block" id="Config">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.Config">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Config</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;全局配置&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""全局配置"""</span>
 
     <span class="n">mutagens</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 四化配置</span>
     <span class="n">brightness</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 亮度配置</span>
-    <span class="n">year_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="s2">&quot;exact&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;normal&quot;</span>  <span class="c1"># 年分割点</span>
-    <span class="n">horoscope_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="s2">&quot;exact&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;normal&quot;</span>  <span class="c1"># 运限分割点</span>
-    <span class="n">age_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span> <span class="s2">&quot;birthday&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;normal&quot;</span>  <span class="c1"># 小限分割点</span>
-    <span class="n">day_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;current&quot;</span><span class="p">,</span> <span class="s2">&quot;forward&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;current&quot;</span>  <span class="c1"># 晚子时分割</span>
-    <span class="n">algorithm</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="s2">&quot;zhongzhou&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span>  <span class="c1"># 安星算法</span></div>
+    <span class="n">year_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"exact"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"normal"</span>  <span class="c1"># 年分割点</span>
+    <span class="n">horoscope_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"exact"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"normal"</span>  <span class="c1"># 运限分割点</span>
+    <span class="n">age_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"birthday"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"normal"</span>  <span class="c1"># 小限分割点</span>
+    <span class="n">day_divide</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"current"</span><span class="p">,</span> <span class="s2">"forward"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"current"</span>  <span class="c1"># 晚子时分割</span>
+    <span class="n">algorithm</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"zhongzhou"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"default"</span>  <span class="c1"># 安星算法</span></div>
 
 
 
 <div class="viewcode-block" id="AstrolabeOptions">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.data.types.AstrolabeOptions">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AstrolabeOptions</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;星盘生成选项&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""星盘生成选项"""</span>
 
-    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;solar&quot;</span><span class="p">,</span> <span class="s2">&quot;lunar&quot;</span><span class="p">]</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"solar"</span><span class="p">,</span> <span class="s2">"lunar"</span><span class="p">]</span>
     <span class="n">date_str</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span>
     <span class="n">is_leap_month</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span>
     <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Config</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 </pre></div>

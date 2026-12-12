@@ -73,7 +73,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.i18n</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">国际化 (i18n) 模块</span>
 
 <span class="sd">提供多语言支持，默认语言为简体中文 (zh-CN)</span>
@@ -84,15 +84,16 @@
 <span class="sd">- ja-JP: 日本語</span>
 <span class="sd">- ko-KR: 한국어</span>
 <span class="sd">- vi-VN: Tiếng Việt</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="c1"># 当前语言设置</span>
-<span class="n">_current_language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span>
+<span class="n">_current_language</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"iztro_language"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"zh-CN"</span><span class="p">)</span>
 
 <span class="c1"># 支持的语言</span>
-<span class="n">SUPPORTED_LANGUAGES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span> <span class="s2">&quot;zh-TW&quot;</span><span class="p">,</span> <span class="s2">&quot;en-US&quot;</span><span class="p">,</span> <span class="s2">&quot;ja-JP&quot;</span><span class="p">,</span> <span class="s2">&quot;ko-KR&quot;</span><span class="p">,</span> <span class="s2">&quot;vi-VN&quot;</span><span class="p">]</span>
+<span class="n">SUPPORTED_LANGUAGES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"zh-CN"</span><span class="p">,</span> <span class="s2">"zh-TW"</span><span class="p">,</span> <span class="s2">"en-US"</span><span class="p">,</span> <span class="s2">"ja-JP"</span><span class="p">,</span> <span class="s2">"ko-KR"</span><span class="p">,</span> <span class="s2">"vi-VN"</span><span class="p">]</span>
 
 <span class="c1"># 语言资源缓存</span>
 <span class="n">_locales</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -103,53 +104,53 @@
 
 <span class="c1"># 会作为 Star.name 出现的杂曜 key（顶层翻译键）</span>
 <span class="n">_ADJECTIVE_STAR_KEYS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;hongluan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianxi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianyao&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;xianchi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;jieshen&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;santai&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;bazuo&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;enguang&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tiangui&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;longchi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fengge&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tiancai&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianshou&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;taifu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fenggao&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianwu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;huagai&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianguan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianfuAdj&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianchu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianyue&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tiande&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;yuede&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tiankong&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;xunkong&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;jielu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;kongwang&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;guchen&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;guasu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;feilian&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;posui&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianxing&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;yinsha&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianku&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianxu&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianshi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tianshang&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nianjie&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;jieshaAdj&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dahaoAdj&quot;</span><span class="p">,</span>
+    <span class="s2">"hongluan"</span><span class="p">,</span>
+    <span class="s2">"tianxi"</span><span class="p">,</span>
+    <span class="s2">"tianyao"</span><span class="p">,</span>
+    <span class="s2">"xianchi"</span><span class="p">,</span>
+    <span class="s2">"jieshen"</span><span class="p">,</span>
+    <span class="s2">"santai"</span><span class="p">,</span>
+    <span class="s2">"bazuo"</span><span class="p">,</span>
+    <span class="s2">"enguang"</span><span class="p">,</span>
+    <span class="s2">"tiangui"</span><span class="p">,</span>
+    <span class="s2">"longchi"</span><span class="p">,</span>
+    <span class="s2">"fengge"</span><span class="p">,</span>
+    <span class="s2">"tiancai"</span><span class="p">,</span>
+    <span class="s2">"tianshou"</span><span class="p">,</span>
+    <span class="s2">"taifu"</span><span class="p">,</span>
+    <span class="s2">"fenggao"</span><span class="p">,</span>
+    <span class="s2">"tianwu"</span><span class="p">,</span>
+    <span class="s2">"huagai"</span><span class="p">,</span>
+    <span class="s2">"tianguan"</span><span class="p">,</span>
+    <span class="s2">"tianfuAdj"</span><span class="p">,</span>
+    <span class="s2">"tianchu"</span><span class="p">,</span>
+    <span class="s2">"tianyue"</span><span class="p">,</span>
+    <span class="s2">"tiande"</span><span class="p">,</span>
+    <span class="s2">"yuede"</span><span class="p">,</span>
+    <span class="s2">"tiankong"</span><span class="p">,</span>
+    <span class="s2">"xunkong"</span><span class="p">,</span>
+    <span class="s2">"jielu"</span><span class="p">,</span>
+    <span class="s2">"kongwang"</span><span class="p">,</span>
+    <span class="s2">"guchen"</span><span class="p">,</span>
+    <span class="s2">"guasu"</span><span class="p">,</span>
+    <span class="s2">"feilian"</span><span class="p">,</span>
+    <span class="s2">"posui"</span><span class="p">,</span>
+    <span class="s2">"tianxing"</span><span class="p">,</span>
+    <span class="s2">"yinsha"</span><span class="p">,</span>
+    <span class="s2">"tianku"</span><span class="p">,</span>
+    <span class="s2">"tianxu"</span><span class="p">,</span>
+    <span class="s2">"tianshi"</span><span class="p">,</span>
+    <span class="s2">"tianshang"</span><span class="p">,</span>
+    <span class="s2">"nianjie"</span><span class="p">,</span>
+    <span class="s2">"jieshaAdj"</span><span class="p">,</span>
+    <span class="s2">"dahaoAdj"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_lookup</span><span class="p">(</span><span class="n">locale</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a nested translation value if present.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Return a nested translation value if present."""</span>
     <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">locale</span>
-    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="n">part</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="p">[</span><span class="n">part</span><span class="p">]</span>
@@ -159,28 +160,26 @@
 <div class="viewcode-block" id="set_language">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.set_language">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">set_language</span><span class="p">(</span><span class="n">lang</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    设置当前语言</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        lang: 语言代码，支持 &#39;zh-CN&#39;, &#39;zh-TW&#39;, &#39;en-US&#39;, &#39;ja-JP&#39;, &#39;ko-KR&#39;, &#39;vi-VN&#39;</span>
-<span class="sd">              不支持的语言将降级为 &#39;zh-CN&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">global</span> <span class="n">_current_language</span>
-
+<span class="sd">        lang: 语言代码，支持 'zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR', 'vi-VN'</span>
+<span class="sd">              不支持的语言将降级为 'zh-CN'</span>
+<span class="sd">    """</span>
     <span class="c1"># 如果语言不支持，降级到中文，但不报错</span>
     <span class="k">if</span> <span class="n">lang</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SUPPORTED_LANGUAGES</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Language &#39;</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">&#39; is not fully supported yet. Falling back to &#39;zh-CN&#39;. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Supported: </span><span class="si">{</span><span class="n">SUPPORTED_LANGUAGES</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Language '</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">' is not fully supported yet. Falling back to 'zh-CN'. "</span>
+            <span class="sa">f</span><span class="s2">"Supported: </span><span class="si">{</span><span class="n">SUPPORTED_LANGUAGES</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="ne">UserWarning</span><span class="p">,</span>
             <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">lang</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span>
+        <span class="n">lang</span> <span class="o">=</span> <span class="s2">"zh-CN"</span>
 
-    <span class="n">_current_language</span> <span class="o">=</span> <span class="n">lang</span>
+    <span class="n">_current_language</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span>
     <span class="n">_load_locale</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span></div>
 
 
@@ -188,59 +187,59 @@
 <div class="viewcode-block" id="get_language">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.get_language">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_language</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取当前语言</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        当前语言代码</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">_current_language</span></div>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_current_language</span><span class="o">.</span><span class="n">get</span><span class="p">()</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_load_locale</span><span class="p">(</span><span class="n">lang</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    加载语言资源文件</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        lang: 语言代码</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">lang</span> <span class="ow">in</span> <span class="n">_locales</span><span class="p">:</span>
         <span class="k">return</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"zh-CN"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">zh_CN</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">zh_CN</span><span class="o">.</span><span class="n">translations</span>
-        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;zh-TW&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"zh-TW"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">zh_TW</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">zh_TW</span><span class="o">.</span><span class="n">translations</span>
-        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;en-US&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"en-US"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">en_US</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">en_US</span><span class="o">.</span><span class="n">translations</span>
-        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;ja-JP&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"ja-JP"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">ja_JP</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">ja_JP</span><span class="o">.</span><span class="n">translations</span>
-        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;ko-KR&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"ko-KR"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">ko_KR</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">ko_KR</span><span class="o">.</span><span class="n">translations</span>
-        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">&quot;vi-VN&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">lang</span> <span class="o">==</span> <span class="s2">"vi-VN"</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">.locales</span><span class="w"> </span><span class="kn">import</span> <span class="n">vi_VN</span>
 
             <span class="n">_locales</span><span class="p">[</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="n">vi_VN</span><span class="o">.</span><span class="n">translations</span>
     <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Language resource not found: </span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Language resource not found: </span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
 
 <div class="viewcode-block" id="t">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.t">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    翻译函数</span>
 
 <span class="sd">    Args:</span>
@@ -249,8 +248,8 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        翻译后的文本</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">target_lang</span> <span class="o">=</span> <span class="n">lang</span> <span class="ow">or</span> <span class="n">_current_language</span>
+<span class="sd">    """</span>
+    <span class="n">target_lang</span> <span class="o">=</span> <span class="n">lang</span> <span class="ow">or</span> <span class="n">get_language</span><span class="p">()</span>
 
     <span class="c1"># 确保语言资源已加载</span>
     <span class="k">if</span> <span class="n">target_lang</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_locales</span><span class="p">:</span>
@@ -261,7 +260,7 @@
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">value</span>
 
-    <span class="n">zh_cn</span> <span class="o">=</span> <span class="n">_locales</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">zh_cn</span> <span class="o">=</span> <span class="n">_locales</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zh-CN"</span><span class="p">,</span> <span class="p">{})</span>
     <span class="n">fallback</span> <span class="o">=</span> <span class="n">_lookup</span><span class="p">(</span><span class="n">zh_cn</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">fallback</span> <span class="k">if</span> <span class="n">fallback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">key</span></div>
 
@@ -270,7 +269,7 @@
 <div class="viewcode-block" id="translate_dict">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.translate_dict">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">translate_dict</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    翻译字典中的值</span>
 
 <span class="sd">    Args:</span>
@@ -279,7 +278,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        翻译后的字典</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -297,20 +296,20 @@
 <div class="viewcode-block" id="normalize_star_name">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.normalize_star_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_star_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    将星曜名称归一化为内部 key（类似 iztro 的 kot）。</span>
 
-<span class="sd">    接受内部 key（如 &#39;ziweiMaj&#39;）或任意受支持语言的译名（如 &#39;紫微&#39;）。</span>
+<span class="sd">    接受内部 key（如 'ziweiMaj'）或任意受支持语言的译名（如 '紫微'）。</span>
 <span class="sd">    无法识别时返回 None。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">global</span> <span class="n">_star_name_index</span>
     <span class="k">if</span> <span class="n">_star_name_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">index</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">lang</span> <span class="ow">in</span> <span class="n">SUPPORTED_LANGUAGES</span><span class="p">:</span>
             <span class="n">_load_locale</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span>
             <span class="n">locale</span> <span class="o">=</span> <span class="n">_locales</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="p">{})</span>
-            <span class="n">stars</span> <span class="o">=</span> <span class="n">locale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;stars&quot;</span><span class="p">,</span> <span class="p">{})</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">locale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;stars&quot;</span><span class="p">),</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
-            <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;major&quot;</span><span class="p">,</span> <span class="s2">&quot;minor&quot;</span><span class="p">):</span>
+            <span class="n">stars</span> <span class="o">=</span> <span class="n">locale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stars"</span><span class="p">,</span> <span class="p">{})</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">locale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stars"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"major"</span><span class="p">,</span> <span class="s2">"minor"</span><span class="p">):</span>
                 <span class="n">entries</span> <span class="o">=</span> <span class="n">stars</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="p">{})</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
                     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -330,44 +329,44 @@
 <div class="viewcode-block" id="normalize_palace_name">
 <a class="viewcode-back" href="../../api/i18n.html#iztro_py.i18n.normalize_palace_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_palace_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    将宫位名称归一化为内部 key。</span>
 
-<span class="sd">    接受内部 key（如 &#39;soulPalace&#39;）或任意受支持语言的译名（如 &#39;命宫&#39;）。</span>
+<span class="sd">    接受内部 key（如 'soulPalace'）或任意受支持语言的译名（如 '命宫'）。</span>
 <span class="sd">    无法识别时返回 None。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">global</span> <span class="n">_palace_name_index</span>
     <span class="k">if</span> <span class="n">_palace_name_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">index</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">lang</span> <span class="ow">in</span> <span class="n">SUPPORTED_LANGUAGES</span><span class="p">:</span>
             <span class="n">_load_locale</span><span class="p">(</span><span class="n">lang</span><span class="p">)</span>
-            <span class="n">palaces</span> <span class="o">=</span> <span class="n">_locales</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;palaces&quot;</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="n">palaces</span> <span class="o">=</span> <span class="n">_locales</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"palaces"</span><span class="p">,</span> <span class="p">{})</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">palaces</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
                 <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">palaces</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                     <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
                     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                         <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
         <span class="c1"># 常见中文别名</span>
-        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;仆役宫&quot;</span><span class="p">,</span> <span class="s2">&quot;friendsPalace&quot;</span><span class="p">)</span>
-        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;奴仆宫&quot;</span><span class="p">,</span> <span class="s2">&quot;friendsPalace&quot;</span><span class="p">)</span>
-        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;事业宫&quot;</span><span class="p">,</span> <span class="s2">&quot;careerPalace&quot;</span><span class="p">)</span>
+        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"仆役宫"</span><span class="p">,</span> <span class="s2">"friendsPalace"</span><span class="p">)</span>
+        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"奴仆宫"</span><span class="p">,</span> <span class="s2">"friendsPalace"</span><span class="p">)</span>
+        <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"事业宫"</span><span class="p">,</span> <span class="s2">"careerPalace"</span><span class="p">)</span>
         <span class="n">_palace_name_index</span> <span class="o">=</span> <span class="n">index</span>
     <span class="k">return</span> <span class="n">_palace_name_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
 
 <span class="c1"># 默认加载中文</span>
-<span class="n">_load_locale</span><span class="p">(</span><span class="s2">&quot;zh-CN&quot;</span><span class="p">)</span>
+<span class="n">_load_locale</span><span class="p">(</span><span class="s2">"zh-CN"</span><span class="p">)</span>
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;set_language&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;get_language&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;t&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;translate_dict&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;normalize_star_name&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;normalize_palace_name&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;SUPPORTED_LANGUAGES&quot;</span><span class="p">,</span>
+    <span class="s2">"set_language"</span><span class="p">,</span>
+    <span class="s2">"get_language"</span><span class="p">,</span>
+    <span class="s2">"t"</span><span class="p">,</span>
+    <span class="s2">"translate_dict"</span><span class="p">,</span>
+    <span class="s2">"normalize_star_name"</span><span class="p">,</span>
+    <span class="s2">"normalize_palace_name"</span><span class="p">,</span>
+    <span class="s2">"SUPPORTED_LANGUAGES"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 

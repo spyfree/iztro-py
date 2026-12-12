@@ -73,12 +73,13 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.astro.astro</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Main API for iztro-py</span>
 
 <span class="sd">Provides high-level functions for creating astrolabes.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy_context</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.astro.functional_astrolabe</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionalAstrolabe</span>
@@ -124,36 +125,42 @@
     <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span><span class="p">,</span>
     <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionalAstrolabe</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    通过阳历日期获取紫微斗数星盘</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        solar_date: 阳历日期字符串，格式 &#39;YYYY-M-D&#39; 或 &#39;YYYY-MM-DD&#39;</span>
+<span class="sd">        solar_date: 阳历日期字符串，格式 'YYYY-M-D' 或 'YYYY-MM-DD'</span>
 <span class="sd">        time_index: 时辰索引 (0-12)</span>
 <span class="sd">            0: 早子时 00:00~01:00</span>
 <span class="sd">            1: 丑时 01:00~03:00</span>
 <span class="sd">            ...</span>
 <span class="sd">            12: 晚子时 23:00~00:00</span>
-<span class="sd">        gender: 性别 (&#39;男&#39; 或 &#39;女&#39;)</span>
+<span class="sd">        gender: 性别 ('男' 或 '女')</span>
 <span class="sd">        fix_leap: 是否修正闰月（默认True）</span>
-<span class="sd">        language: 输出语言（默认&#39;zh-CN&#39;）</span>
+<span class="sd">        language: 输出语言（默认'zh-CN'）</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        FunctionalAstrolabe对象</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; from iztro_py import astro</span>
-<span class="sd">        &gt;&gt;&gt; chart = astro.by_solar(&#39;2000-8-16&#39;, 6, &#39;男&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; chart = astro.by_solar('2000-8-16', 6, '男')</span>
 <span class="sd">        &gt;&gt;&gt; print(chart.get_soul_palace())</span>
-<span class="sd">        &gt;&gt;&gt; print(chart.star(&#39;紫微&#39;))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># 设置语言</span>
+<span class="sd">        &gt;&gt;&gt; print(chart.star('紫微'))</span>
+<span class="sd">    """</span>
+    <span class="c1"># 部分星曜在构造时翻译。让整次构造使用本盘语言，异常退出也不影响调用者。</span>
+    <span class="k">return</span> <span class="n">copy_context</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">_build_chart</span><span class="p">,</span> <span class="n">solar_date</span><span class="p">,</span> <span class="n">time_index</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">fix_leap</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_chart</span><span class="p">(</span>
+    <span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span><span class="p">,</span> <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Language</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionalAstrolabe</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_language</span>
 
     <span class="n">set_language</span><span class="p">(</span><span class="n">language</span><span class="p">)</span>
-
     <span class="c1"># 1. 解析阳历日期</span>
     <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">parse_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">)</span>
 
@@ -239,7 +246,7 @@
     <span class="p">)</span>
 
     <span class="c1"># 16. 创建Astrolabe对象</span>
-    <span class="n">body_palace_branch</span> <span class="o">=</span> <span class="n">palaces</span><span class="p">[</span><span class="n">soul_and_body</span><span class="o">.</span><span class="n">body_index</span><span class="p">][</span><span class="s2">&quot;earthly_branch&quot;</span><span class="p">]</span>
+    <span class="n">body_palace_branch</span> <span class="o">=</span> <span class="n">palaces</span><span class="p">[</span><span class="n">soul_and_body</span><span class="o">.</span><span class="n">body_index</span><span class="p">][</span><span class="s2">"earthly_branch"</span><span class="p">]</span>
 
     <span class="c1"># 将字典列表转换为 Palace 对象列表</span>
     <span class="n">palace_objects</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Palace</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Palace</span><span class="p">(</span><span class="o">**</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">palaces</span><span class="p">]</span>
@@ -266,8 +273,7 @@
     <span class="p">)</span>
 
     <span class="c1"># 17. 转换为FunctionalAstrolabe</span>
-    <span class="k">return</span> <span class="n">FunctionalAstrolabe</span><span class="p">(</span><span class="n">astrolabe</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">FunctionalAstrolabe</span><span class="p">(</span><span class="n">astrolabe</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="by_solar_hour">
@@ -277,15 +283,15 @@
     <span class="n">hour</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span><span class="p">,</span>
     <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionalAstrolabe</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    通过阳历日期和小时数(0-23)获取星盘（便捷包装）</span>
 
 <span class="sd">    将小时映射为时辰索引，以与 iztro 一致：</span>
 <span class="sd">    - 23点为晚子时 (time_index=12)，0点为早子时 (time_index=0)</span>
 <span class="sd">    - 其他小时按每2小时一个时辰</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ti</span> <span class="o">=</span> <span class="n">hour_to_time_index</span><span class="p">(</span><span class="n">hour</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">by_solar</span><span class="p">(</span><span class="n">solar_date</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">fix_leap</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
 
@@ -299,27 +305,27 @@
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span><span class="p">,</span>
     <span class="n">is_leap_month</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionalAstrolabe</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    通过农历日期获取紫微斗数星盘</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        lunar_date: 农历日期字符串，格式 &#39;YYYY-M-D&#39;</span>
+<span class="sd">        lunar_date: 农历日期字符串，格式 'YYYY-M-D'</span>
 <span class="sd">        time_index: 时辰索引 (0-12)</span>
-<span class="sd">        gender: 性别 (&#39;男&#39; 或 &#39;女&#39;)</span>
+<span class="sd">        gender: 性别 ('男' 或 '女')</span>
 <span class="sd">        is_leap_month: 是否闰月（默认False）</span>
 <span class="sd">        fix_leap: 是否修正闰月（默认True）</span>
-<span class="sd">        language: 输出语言（默认&#39;zh-CN&#39;）</span>
+<span class="sd">        language: 输出语言（默认'zh-CN'）</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        FunctionalAstrolabe对象</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; from iztro_py import astro</span>
-<span class="sd">        &gt;&gt;&gt; chart = astro.by_lunar(&#39;2000-7-17&#39;, 6, &#39;男&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; chart = astro.by_lunar('2000-7-17', 6, '男')</span>
 <span class="sd">        &gt;&gt;&gt; print(chart)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># 1. 解析农历日期</span>
     <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">parse_solar_date</span><span class="p">(</span><span class="n">lunar_date</span><span class="p">)</span>  <span class="c1"># 格式相同</span>
 
@@ -327,7 +333,7 @@
     <span class="n">solar_year</span><span class="p">,</span> <span class="n">solar_month</span><span class="p">,</span> <span class="n">solar_day</span> <span class="o">=</span> <span class="n">lunar_to_solar</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">is_leap_month</span><span class="p">)</span>
 
     <span class="c1"># 3. 构造阳历日期字符串</span>
-    <span class="n">solar_date_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">solar_year</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">solar_month</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">solar_day</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">solar_date_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">solar_year</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">solar_month</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">solar_day</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="c1"># 4. 调用by_solar</span>
     <span class="k">return</span> <span class="n">by_solar</span><span class="p">(</span><span class="n">solar_date_str</span><span class="p">,</span> <span class="n">time_index</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">fix_leap</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
@@ -342,11 +348,11 @@
     <span class="n">gender</span><span class="p">:</span> <span class="n">GenderName</span><span class="p">,</span>
     <span class="n">is_leap_month</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">fix_leap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">,</span>
+    <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionalAstrolabe</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    通过农历日期和小时数(0-23)获取星盘（便捷包装）</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ti</span> <span class="o">=</span> <span class="n">hour_to_time_index</span><span class="p">(</span><span class="n">hour</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">by_lunar</span><span class="p">(</span><span class="n">lunar_date</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">is_leap_month</span><span class="p">,</span> <span class="n">fix_leap</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
 
@@ -354,17 +360,17 @@
 
 <div class="viewcode-block" id="get_zodiac_by_solar_date">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.astro.get_zodiac_by_solar_date">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_zodiac_by_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_zodiac_by_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据阳历日期获取生肖</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        solar_date: 阳历日期字符串</span>
-<span class="sd">        language: 语言（默认&#39;zh-CN&#39;）</span>
+<span class="sd">        language: 语言（默认'zh-CN'）</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        生肖名称</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">parse_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">)</span>
     <span class="n">chinese_date</span> <span class="o">=</span> <span class="n">get_heavenly_stem_and_earthly_branch_date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">get_zodiac</span><span class="p">(</span><span class="n">chinese_date</span><span class="o">.</span><span class="n">year_branch</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
@@ -373,17 +379,17 @@
 
 <div class="viewcode-block" id="get_sign_by_solar_date">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.astro.get_sign_by_solar_date">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_sign_by_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">&quot;zh-CN&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_sign_by_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Language</span> <span class="o">=</span> <span class="s2">"zh-CN"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    根据阳历日期获取星座</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        solar_date: 阳历日期字符串</span>
-<span class="sd">        language: 语言（默认&#39;zh-CN&#39;）</span>
+<span class="sd">        language: 语言（默认'zh-CN'）</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        星座名称</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">parse_solar_date</span><span class="p">(</span><span class="n">solar_date</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">get_sign</span><span class="p">(</span><span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span></div>
 

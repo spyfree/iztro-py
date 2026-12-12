@@ -73,12 +73,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.data.earthly_branches</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Earthly Branches (地支) data and properties</span>
 
 <span class="sd">Contains detailed information about the twelve earthly branches including</span>
 <span class="sd">yin-yang, five elements, clashes, soul/body stars, and health associations.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span>
 
@@ -88,7 +88,7 @@
 <div class="viewcode-block" id="EarthlyBranch">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.EarthlyBranch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EarthlyBranch</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;地支数据类&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""地支数据类"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -118,136 +118,136 @@
 
 <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">EarthlyBranchName</span><span class="p">,</span> <span class="n">EarthlyBranch</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># 子地支</span>
-    <span class="s2">&quot;ziEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;水&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;wuEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;tanlangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;huoxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 火星</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;胆&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;下体&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;生殖系统、膀胱、尿道之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"ziEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"水"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"wuEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"tanlangMaj"</span><span class="p">,</span>  <span class="c1"># 贪狼</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"huoxingMin"</span><span class="p">,</span>  <span class="c1"># 火星</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"胆"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"下体"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"生殖系统、膀胱、尿道之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 丑地支</span>
-    <span class="s2">&quot;chouEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;土&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;weiEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 巨门</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天相</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肚&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;手足&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;脾胃、肠道之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"chouEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"土"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"weiEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"jumenMaj"</span><span class="p">,</span>  <span class="c1"># 巨门</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianxiangMaj"</span><span class="p">,</span>  <span class="c1"># 天相</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肚"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"手足"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"脾胃、肠道之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 寅地支</span>
-    <span class="s2">&quot;yinEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;木&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;shenEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;lucunMin&quot;</span><span class="p">,</span>  <span class="c1"># 禄存</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天梁</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肝&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;四肢&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;肝胆、四肢筋骨之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"yinEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"木"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"shenEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"lucunMin"</span><span class="p">,</span>  <span class="c1"># 禄存</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianliangMaj"</span><span class="p">,</span>  <span class="c1"># 天梁</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肝"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"四肢"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"肝胆、四肢筋骨之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 卯地支</span>
-    <span class="s2">&quot;maoEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;木&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;youEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;wenquMin&quot;</span><span class="p">,</span>  <span class="c1"># 文曲（与 iztro 保持一致）</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天同</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肝&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;胸背&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;肝胆、神经系统之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"maoEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"木"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"youEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"wenquMin"</span><span class="p">,</span>  <span class="c1"># 文曲（与 iztro 保持一致）</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tiantongMaj"</span><span class="p">,</span>  <span class="c1"># 天同</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肝"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"胸背"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"肝胆、神经系统之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 辰地支</span>
-    <span class="s2">&quot;chenEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;土&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;xuEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;wenchangMin&quot;</span><span class="p">,</span>  <span class="c1"># 文昌</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;胸&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;头面&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;脾胃、胸部、皮肤之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"chenEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"土"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"xuEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"lianzhenMaj"</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"wenchangMin"</span><span class="p">,</span>  <span class="c1"># 文昌</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"胸"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"头面"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"脾胃、胸部、皮肤之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 巳地支</span>
-    <span class="s2">&quot;siEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;火&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;haiEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>  <span class="c1"># 武曲</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天机</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;心&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;面部&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;心脏、血液循环之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"siEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"火"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"haiEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"wuquMaj"</span><span class="p">,</span>  <span class="c1"># 武曲</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianjiMaj"</span><span class="p">,</span>  <span class="c1"># 天机</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"心"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"面部"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"心脏、血液循环之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 午地支</span>
-    <span class="s2">&quot;wuEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;火&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;ziEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;pojunMaj&quot;</span><span class="p">,</span>  <span class="c1"># 破军</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;huoxingMin&quot;</span><span class="p">,</span>  <span class="c1"># 火星</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;心&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;眼目&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;心脏、眼睛、血压之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"wuEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"火"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"ziEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"pojunMaj"</span><span class="p">,</span>  <span class="c1"># 破军</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"huoxingMin"</span><span class="p">,</span>  <span class="c1"># 火星</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"心"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"眼目"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"心脏、眼睛、血压之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 未地支</span>
-    <span class="s2">&quot;weiEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;土&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;chouEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;wuquMaj&quot;</span><span class="p">,</span>  <span class="c1"># 武曲</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianxiangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天相</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;脾胃&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;颈项&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;脾胃、颈部之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"weiEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"土"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"chouEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"wuquMaj"</span><span class="p">,</span>  <span class="c1"># 武曲</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianxiangMaj"</span><span class="p">,</span>  <span class="c1"># 天相</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"脾胃"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"颈项"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"脾胃、颈部之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 申地支</span>
-    <span class="s2">&quot;shenEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;金&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;yinEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;lianzhenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianliangMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天梁</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肺&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;脊柱&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;呼吸系统、脊柱之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"shenEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"金"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"yinEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"lianzhenMaj"</span><span class="p">,</span>  <span class="c1"># 廉贞</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianliangMaj"</span><span class="p">,</span>  <span class="c1"># 天梁</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肺"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"脊柱"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"呼吸系统、脊柱之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 酉地支</span>
-    <span class="s2">&quot;youEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;金&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;maoEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;wenquMin&quot;</span><span class="p">,</span>  <span class="c1"># 文曲</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tiantongMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天同</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肺&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;咽喉&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;呼吸系统、咽喉之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"youEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"金"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"maoEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"wenquMin"</span><span class="p">,</span>  <span class="c1"># 文曲</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tiantongMaj"</span><span class="p">,</span>  <span class="c1"># 天同</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肺"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"咽喉"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"呼吸系统、咽喉之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 戌地支</span>
-    <span class="s2">&quot;xuEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阳&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;土&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;chenEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;lucunMin&quot;</span><span class="p">,</span>  <span class="c1"># 禄存</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;wenchangMin&quot;</span><span class="p">,</span>  <span class="c1"># 文昌</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;命门&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;腿足&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;胃部、腿足、关节之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"xuEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阳"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"土"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"chenEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"lucunMin"</span><span class="p">,</span>  <span class="c1"># 禄存</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"wenchangMin"</span><span class="p">,</span>  <span class="c1"># 文昌</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"命门"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"腿足"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"胃部、腿足、关节之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="c1"># 亥地支</span>
-    <span class="s2">&quot;haiEarthly&quot;</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
-        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">&quot;阴&quot;</span><span class="p">,</span>
-        <span class="n">five_elements</span><span class="o">=</span><span class="s2">&quot;水&quot;</span><span class="p">,</span>
-        <span class="n">crash</span><span class="o">=</span><span class="s2">&quot;siEarthly&quot;</span><span class="p">,</span>
-        <span class="n">soul</span><span class="o">=</span><span class="s2">&quot;jumenMaj&quot;</span><span class="p">,</span>  <span class="c1"># 巨门</span>
-        <span class="n">body</span><span class="o">=</span><span class="s2">&quot;tianjiMaj&quot;</span><span class="p">,</span>  <span class="c1"># 天机</span>
-        <span class="n">inside</span><span class="o">=</span><span class="s2">&quot;肾&quot;</span><span class="p">,</span>
-        <span class="n">outside</span><span class="o">=</span><span class="s2">&quot;头面&quot;</span><span class="p">,</span>
-        <span class="n">health_tip</span><span class="o">=</span><span class="s2">&quot;肾脏、泌尿系统之疾病&quot;</span><span class="p">,</span>
+    <span class="s2">"haiEarthly"</span><span class="p">:</span> <span class="n">EarthlyBranch</span><span class="p">(</span>
+        <span class="n">yin_yang</span><span class="o">=</span><span class="s2">"阴"</span><span class="p">,</span>
+        <span class="n">five_elements</span><span class="o">=</span><span class="s2">"水"</span><span class="p">,</span>
+        <span class="n">crash</span><span class="o">=</span><span class="s2">"siEarthly"</span><span class="p">,</span>
+        <span class="n">soul</span><span class="o">=</span><span class="s2">"jumenMaj"</span><span class="p">,</span>  <span class="c1"># 巨门</span>
+        <span class="n">body</span><span class="o">=</span><span class="s2">"tianjiMaj"</span><span class="p">,</span>  <span class="c1"># 天机</span>
+        <span class="n">inside</span><span class="o">=</span><span class="s2">"肾"</span><span class="p">,</span>
+        <span class="n">outside</span><span class="o">=</span><span class="s2">"头面"</span><span class="p">,</span>
+        <span class="n">health_tip</span><span class="o">=</span><span class="s2">"肾脏、泌尿系统之疾病"</span><span class="p">,</span>
     <span class="p">),</span>
 <span class="p">}</span>
 
@@ -260,7 +260,7 @@
 <div class="viewcode-block" id="get_soul_star">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_soul_star">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_soul_star</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StarName</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取地支对应的命主星</span>
 
 <span class="sd">    Args:</span>
@@ -268,7 +268,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        命主星名称</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span><span class="o">.</span><span class="n">soul</span></div>
 
 
@@ -276,7 +276,7 @@
 <div class="viewcode-block" id="get_body_star">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_body_star">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_body_star</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StarName</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取地支对应的身主星</span>
 
 <span class="sd">    Args:</span>
@@ -284,7 +284,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        身主星名称</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span><span class="o">.</span><span class="n">body</span></div>
 
 
@@ -292,7 +292,7 @@
 <div class="viewcode-block" id="get_yin_yang">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_yin_yang">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_yin_yang</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">YinYang</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取地支的阴阳属性</span>
 
 <span class="sd">    Args:</span>
@@ -300,7 +300,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        阴阳属性</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span><span class="o">.</span><span class="n">yin_yang</span></div>
 
 
@@ -308,7 +308,7 @@
 <div class="viewcode-block" id="get_five_elements">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_five_elements">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_five_elements</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FiveElements</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取地支的五行属性</span>
 
 <span class="sd">    Args:</span>
@@ -316,7 +316,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        五行属性</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span><span class="o">.</span><span class="n">five_elements</span></div>
 
 
@@ -324,7 +324,7 @@
 <div class="viewcode-block" id="get_crash">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_crash">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_crash</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EarthlyBranchName</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取相冲的地支</span>
 
 <span class="sd">    Args:</span>
@@ -332,7 +332,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        相冲的地支名称</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span><span class="o">.</span><span class="n">crash</span></div>
 
 
@@ -340,7 +340,7 @@
 <div class="viewcode-block" id="get_health_info">
 <a class="viewcode-back" href="../../../api/data.html#iztro_py.data.earthly_branches.get_health_info">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_health_info</span><span class="p">(</span><span class="n">earthly_branch</span><span class="p">:</span> <span class="n">EarthlyBranchName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取地支相关的健康信息</span>
 
 <span class="sd">    Args:</span>
@@ -348,9 +348,9 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        包含 inside, outside, health_tip 的字典</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">EARTHLY_BRANCHES_CONFIG</span><span class="p">[</span><span class="n">earthly_branch</span><span class="p">]</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;inside&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">inside</span><span class="p">,</span> <span class="s2">&quot;outside&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">outside</span><span class="p">,</span> <span class="s2">&quot;health_tip&quot;</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">health_tip</span><span class="p">}</span></div>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"inside"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">inside</span><span class="p">,</span> <span class="s2">"outside"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">outside</span><span class="p">,</span> <span class="s2">"health_tip"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">health_tip</span><span class="p">}</span></div>
 
 </pre></div>
 

@@ -73,12 +73,12 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.astro.functional_astrolabe</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">FunctionalAstrolabe class - Complete astrolabe with functional methods</span>
 
 <span class="sd">The main class for interacting with a Zi Wei Dou Shu astrolabe.</span>
 <span class="sd">Provides rich API for querying palaces, stars, and their relationships.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">cast</span>
 
@@ -93,11 +93,11 @@
 <div class="viewcode-block" id="FunctionalAstrolabe">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FunctionalAstrolabe</span><span class="p">(</span><span class="n">Astrolabe</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    功能增强的星盘类</span>
 
 <span class="sd">    继承自Astrolabe，提供丰富的查询和链式调用API</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Override parent class attribute with more specific type</span>
     <span class="n">palaces</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
@@ -105,12 +105,12 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.__init__">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">astrolabe</span><span class="p">:</span> <span class="n">Astrolabe</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        初始化FunctionalAstrolabe</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            astrolabe: 基础Astrolabe对象</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># 转换宫位为FunctionalPalace</span>
         <span class="n">functional_palaces</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Palace</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">astrolabe</span><span class="o">.</span><span class="n">palaces</span><span class="p">]</span>
 
@@ -139,16 +139,16 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_wire_back_references</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;把每个宫位的 astrolabe 反向引用指向 self。</span>
+<span class="w">        </span><span class="sd">"""把每个宫位的 astrolabe 反向引用指向 self。</span>
 
 <span class="sd">        必须在构造和深拷贝后都执行：`_astrolabe` 是普通属性而非 pydantic 字段，</span>
 <span class="sd">        深拷贝会为它单独复制一份，导致副本的宫位指向另一个（陈旧的）星盘，</span>
 <span class="sd">        于是 `star.surrounded_palaces()` / `opposite_palace()` 会查错盘。</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">:</span>
             <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">palace</span><span class="p">)</span><span class="o">.</span><span class="n">set_astrolabe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;FunctionalAstrolabe&quot;</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"FunctionalAstrolabe"</span><span class="p">:</span>
         <span class="n">copied</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__deepcopy__</span><span class="p">(</span><span class="n">memo</span><span class="p">)</span>
         <span class="n">copied</span><span class="o">.</span><span class="n">_wire_back_references</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">copied</span>
@@ -156,7 +156,7 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.palace">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.palace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">palace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index_or_name</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">PalaceName</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取指定的宫位对象</span>
 
 <span class="sd">        Args:</span>
@@ -167,9 +167,9 @@
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; astrolabe.palace(0)</span>
-<span class="sd">            &gt;&gt;&gt; astrolabe.palace(&#39;soulPalace&#39;)</span>
-<span class="sd">            &gt;&gt;&gt; astrolabe.palace(&#39;命宫&#39;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; astrolabe.palace('soulPalace')</span>
+<span class="sd">            &gt;&gt;&gt; astrolabe.palace('命宫')</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
             <span class="c1"># 按索引查询</span>
             <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index_or_name</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">):</span>
@@ -185,7 +185,7 @@
 
             <span class="n">palace_key</span> <span class="o">=</span> <span class="n">normalize_palace_name</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">palace_key</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="c1"># 兼容简写别名（如 &#39;命&#39;、&#39;财帛&#39;、&#39;事业&#39;）</span>
+                <span class="c1"># 兼容简写别名（如 '命'、'财帛'、'事业'）</span>
                 <span class="n">name_offset</span> <span class="o">=</span> <span class="n">get_palace_index_by_name</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">name_offset</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">palace_key</span> <span class="o">=</span> <span class="n">PALACES</span><span class="p">[</span><span class="n">name_offset</span><span class="p">]</span>
@@ -201,7 +201,7 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.star">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.star">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">star</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">star_name</span><span class="p">:</span> <span class="n">StarName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FunctionalStar</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取指定的星曜对象</span>
 
 <span class="sd">        Args:</span>
@@ -211,9 +211,9 @@
 <span class="sd">            星曜对象，如果不存在则返回None</span>
 
 <span class="sd">        Example:</span>
-<span class="sd">            &gt;&gt;&gt; astrolabe.star(&#39;ziweiMaj&#39;)</span>
-<span class="sd">            &gt;&gt;&gt; astrolabe.star(&#39;紫微&#39;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; astrolabe.star('ziweiMaj')</span>
+<span class="sd">            &gt;&gt;&gt; astrolabe.star('紫微')</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.i18n</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_star_name</span>
 
         <span class="n">star_key</span> <span class="o">=</span> <span class="n">normalize_star_name</span><span class="p">(</span><span class="n">star_name</span><span class="p">)</span> <span class="ow">or</span> <span class="n">star_name</span>
@@ -231,7 +231,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">surrounded_palaces</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">index_or_name</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">PalaceName</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FunctionalSurpalaces</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取指定宫位的三方四正</span>
 
 <span class="sd">        Args:</span>
@@ -242,8 +242,8 @@
 
 <span class="sd">        Example:</span>
 <span class="sd">            &gt;&gt;&gt; astrolabe.surrounded_palaces(0)</span>
-<span class="sd">            &gt;&gt;&gt; astrolabe.surrounded_palaces(&#39;命宫&#39;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; astrolabe.surrounded_palaces('命宫')</span>
+<span class="sd">        """</span>
         <span class="n">target_palace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">target_palace</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
@@ -251,9 +251,9 @@
         <span class="c1"># 获取三方四正的索引</span>
         <span class="n">indices</span> <span class="o">=</span> <span class="n">get_surrounded_indices</span><span class="p">(</span><span class="n">target_palace</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
 
-        <span class="n">opposite_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">&quot;opposite&quot;</span><span class="p">]])</span>
-        <span class="n">wealth_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">&quot;wealth&quot;</span><span class="p">]])</span>
-        <span class="n">career_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">&quot;career&quot;</span><span class="p">]])</span>
+        <span class="n">opposite_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">"opposite"</span><span class="p">]])</span>
+        <span class="n">wealth_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">"wealth"</span><span class="p">]])</span>
+        <span class="n">career_palace</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="s2">"career"</span><span class="p">]])</span>
 
         <span class="k">return</span> <span class="n">FunctionalSurpalaces</span><span class="p">(</span>
             <span class="n">target</span><span class="o">=</span><span class="n">target_palace</span><span class="p">,</span>
@@ -266,12 +266,12 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.not_empty_palaces">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.not_empty_palaces">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">not_empty_palaces</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取所有非空宫（有主星的宫位）</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            非空宫列表</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span>
             <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span>
@@ -282,12 +282,12 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.empty_palaces">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.empty_palaces">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">empty_palaces</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取所有空宫（无主星的宫位）</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            空宫列表</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span>
             <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span> <span class="k">if</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">is_empty</span><span class="p">()</span>
         <span class="p">]</span></div>
@@ -296,24 +296,24 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.get_soul_palace">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.get_soul_palace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_soul_palace</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取命宫</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            命宫对象</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s2">&quot;soulPalace&quot;</span><span class="p">)</span></div>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s2">"soulPalace"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FunctionalAstrolabe.get_body_palace">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.get_body_palace">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_body_palace</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FunctionalPalace</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取身宫</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            身宫对象</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">palace</span><span class="o">.</span><span class="n">is_body_palace</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">palace</span><span class="p">)</span>
@@ -323,7 +323,7 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.horoscope">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.horoscope">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">horoscope</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solar_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">time_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        获取指定日期的运势信息（大限、流年、流月、流日、流时）</span>
 
 <span class="sd">        Args:</span>
@@ -334,16 +334,16 @@
 <span class="sd">            Horoscope对象，包含大限、流年、流月、流日、流时信息</span>
 
 <span class="sd">        Example:</span>
-<span class="sd">            &gt;&gt;&gt; chart = astro.by_solar(&#39;2000-8-16&#39;, 6, &#39;男&#39;)</span>
-<span class="sd">            &gt;&gt;&gt; horoscope = chart.horoscope(&#39;2024-1-1&#39;, 6)</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;大限: {horoscope.decadal.name}&quot;)</span>
-<span class="sd">            &gt;&gt;&gt; print(f&quot;流年: {horoscope.yearly.name}&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            &gt;&gt;&gt; chart = astro.by_solar('2000-8-16', 6, '男')</span>
+<span class="sd">            &gt;&gt;&gt; horoscope = chart.horoscope('2024-1-1', 6)</span>
+<span class="sd">            &gt;&gt;&gt; print(f"大限: {horoscope.decadal.name}")</span>
+<span class="sd">            &gt;&gt;&gt; print(f"流年: {horoscope.yearly.name}")</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.astro.horoscope</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_horoscope</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py.data.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiveElementsClass</span>
 
         <span class="c1"># 获取出生年份（birth_lunar_date 缺省时的兜底值）</span>
-        <span class="n">birth_year</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">birth_year</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="c1"># 五行局取自建盘时保存的枚举值。此前这里用中文名反查，</span>
         <span class="c1"># 非中文星盘的 five_elements_class 是本地化字符串，反查必然落空并</span>
@@ -352,11 +352,11 @@
         <span class="k">if</span> <span class="n">five_elements</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># 兼容手工构造、未带 raw 值的 Astrolabe</span>
             <span class="n">five_elements</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;水二局&quot;</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">WATER_2</span><span class="p">,</span>
-                <span class="s2">&quot;木三局&quot;</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">WOOD_3</span><span class="p">,</span>
-                <span class="s2">&quot;金四局&quot;</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">METAL_4</span><span class="p">,</span>
-                <span class="s2">&quot;土五局&quot;</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">EARTH_5</span><span class="p">,</span>
-                <span class="s2">&quot;火六局&quot;</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">FIRE_6</span><span class="p">,</span>
+                <span class="s2">"水二局"</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">WATER_2</span><span class="p">,</span>
+                <span class="s2">"木三局"</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">WOOD_3</span><span class="p">,</span>
+                <span class="s2">"金四局"</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">METAL_4</span><span class="p">,</span>
+                <span class="s2">"土五局"</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">EARTH_5</span><span class="p">,</span>
+                <span class="s2">"火六局"</span><span class="p">:</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">FIRE_6</span><span class="p">,</span>
             <span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">five_elements_class</span><span class="p">,</span> <span class="n">FiveElementsClass</span><span class="o">.</span><span class="n">WATER_2</span><span class="p">)</span>
 
         <span class="c1"># Cast palaces to List[Palace] for horoscope function compatibility</span>
@@ -374,24 +374,24 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;字符串表示&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""字符串表示"""</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;紫微斗数星盘&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;出生日期: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lunar_date</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;性别: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;生肖: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2"> | 星座: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sign</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;五行局: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;命主: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">soul</span><span class="si">}</span><span class="s2"> | 身主: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;十二宫:&quot;</span><span class="p">,</span>
+            <span class="s2">"紫微斗数星盘"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"出生日期: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lunar_date</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"性别: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"生肖: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2"> | 星座: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"五行局: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"命主: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">soul</span><span class="si">}</span><span class="s2"> | 身主: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">""</span><span class="p">,</span>
+            <span class="s2">"十二宫:"</span><span class="p">,</span>
         <span class="p">]</span>
 
-        <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">palace</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">palace</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">palaces</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;FunctionalAstrolabe(date=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2">, gender=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"FunctionalAstrolabe(date=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2">, gender=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="c1"># ---------------------------------------------------------------------</span>
     <span class="c1"># Compatibility Export</span>
@@ -399,31 +399,31 @@
 <div class="viewcode-block" id="FunctionalAstrolabe.to_iztro_dict">
 <a class="viewcode-back" href="../../../api/index.html#iztro_py.astro.functional_astrolabe.FunctionalAstrolabe.to_iztro_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_iztro_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        导出与原生 iztro/py-iztro 结构一致的字典（字段名与中文值对齐）</span>
 
 <span class="sd">        返回字段示例：</span>
 <span class="sd">        - gender, solarDate, lunarDate, chineseDate, time, timeRange, sign, zodiac</span>
 <span class="sd">        - earthlyBranchOfSoulPalace, earthlyBranchOfBodyPalace, soul, body, fiveElementsClass</span>
 <span class="sd">        - palaces: [{ name, isBodyPalace, isOriginalPalace, heavenlyStem, earthlyBranch, majorStars, minorStars }]</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># 显式绑定本星盘的语言，避免受进程全局语言影响。</span>
         <span class="n">lang</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">language</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">tr_branch</span><span class="p">(</span><span class="n">branch_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;earthlyBranch.</span><span class="si">{</span><span class="n">branch_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&quot;Earthly&quot;</span> <span class="ow">in</span> <span class="n">branch_key</span> <span class="k">else</span> <span class="n">branch_key</span>
+            <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"earthlyBranch.</span><span class="si">{</span><span class="n">branch_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"Earthly"</span> <span class="ow">in</span> <span class="n">branch_key</span> <span class="k">else</span> <span class="n">branch_key</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">tr_stem</span><span class="p">(</span><span class="n">stem_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;heavenlyStem.</span><span class="si">{</span><span class="n">stem_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&quot;Heavenly&quot;</span> <span class="ow">in</span> <span class="n">stem_key</span> <span class="k">else</span> <span class="n">stem_key</span>
+            <span class="k">return</span> <span class="n">t</span><span class="p">(</span><span class="sa">f</span><span class="s2">"heavenlyStem.</span><span class="si">{</span><span class="n">stem_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"Heavenly"</span> <span class="ow">in</span> <span class="n">stem_key</span> <span class="k">else</span> <span class="n">stem_key</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">star_dict</span><span class="p">(</span><span class="n">star</span><span class="p">:</span> <span class="n">Star</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
-                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
-                <span class="s2">&quot;scope&quot;</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">scope</span><span class="p">,</span>
-                <span class="s2">&quot;brightness&quot;</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="p">,</span>
-                <span class="s2">&quot;mutagen&quot;</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
+                <span class="s2">"type"</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
+                <span class="s2">"scope"</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">scope</span><span class="p">,</span>
+                <span class="s2">"brightness"</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="p">,</span>
+                <span class="s2">"mutagen"</span><span class="p">:</span> <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span><span class="p">,</span>
             <span class="p">}</span>
 
         <span class="n">palaces</span> <span class="o">=</span> <span class="p">[]</span>
@@ -431,36 +431,36 @@
             <span class="n">fp</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">FunctionalPalace</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
             <span class="n">palaces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(),</span>
-                    <span class="s2">&quot;isBodyPalace&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">is_body_palace</span><span class="p">,</span>
-                    <span class="s2">&quot;isOriginalPalace&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">is_original_palace</span><span class="p">,</span>
-                    <span class="s2">&quot;heavenlyStem&quot;</span><span class="p">:</span> <span class="n">tr_stem</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">heavenly_stem</span><span class="p">),</span>
-                    <span class="s2">&quot;earthlyBranch&quot;</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">earthly_branch</span><span class="p">),</span>
-                    <span class="s2">&quot;majorStars&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">major_stars</span><span class="p">],</span>
-                    <span class="s2">&quot;minorStars&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">minor_stars</span><span class="p">],</span>
-                    <span class="s2">&quot;adjectiveStars&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">adjective_stars</span><span class="p">],</span>
-                    <span class="s2">&quot;changsheng12&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">changsheng12</span><span class="p">,</span>
-                    <span class="s2">&quot;boshi12&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">boshi12</span><span class="p">,</span>
-                    <span class="s2">&quot;jiangqian12&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">jiangqian12</span><span class="p">,</span>
-                    <span class="s2">&quot;suiqian12&quot;</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">suiqian12</span><span class="p">,</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(),</span>
+                    <span class="s2">"isBodyPalace"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">is_body_palace</span><span class="p">,</span>
+                    <span class="s2">"isOriginalPalace"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">is_original_palace</span><span class="p">,</span>
+                    <span class="s2">"heavenlyStem"</span><span class="p">:</span> <span class="n">tr_stem</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">heavenly_stem</span><span class="p">),</span>
+                    <span class="s2">"earthlyBranch"</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="n">fp</span><span class="o">.</span><span class="n">earthly_branch</span><span class="p">),</span>
+                    <span class="s2">"majorStars"</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">major_stars</span><span class="p">],</span>
+                    <span class="s2">"minorStars"</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">minor_stars</span><span class="p">],</span>
+                    <span class="s2">"adjectiveStars"</span><span class="p">:</span> <span class="p">[</span><span class="n">star_dict</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">fp</span><span class="o">.</span><span class="n">adjective_stars</span><span class="p">],</span>
+                    <span class="s2">"changsheng12"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">changsheng12</span><span class="p">,</span>
+                    <span class="s2">"boshi12"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">boshi12</span><span class="p">,</span>
+                    <span class="s2">"jiangqian12"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">jiangqian12</span><span class="p">,</span>
+                    <span class="s2">"suiqian12"</span><span class="p">:</span> <span class="n">fp</span><span class="o">.</span><span class="n">suiqian12</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s2">&quot;gender&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="p">,</span>
-            <span class="s2">&quot;solarDate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="p">,</span>
-            <span class="s2">&quot;lunarDate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">lunar_date</span><span class="p">,</span>
-            <span class="s2">&quot;chineseDate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">chinese_date</span><span class="p">,</span>
-            <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
-            <span class="s2">&quot;timeRange&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_range</span><span class="p">,</span>
-            <span class="s2">&quot;sign&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sign</span><span class="p">,</span>
-            <span class="s2">&quot;zodiac&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">zodiac</span><span class="p">,</span>
-            <span class="s2">&quot;earthlyBranchOfSoulPalace&quot;</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">earthly_branch_of_soul_palace</span><span class="p">),</span>
-            <span class="s2">&quot;earthlyBranchOfBodyPalace&quot;</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">earthly_branch_of_body_palace</span><span class="p">),</span>
-            <span class="s2">&quot;soul&quot;</span><span class="p">:</span> <span class="n">Star</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">soul</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;major&quot;</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">&quot;origin&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
-            <span class="s2">&quot;body&quot;</span><span class="p">:</span> <span class="n">Star</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;major&quot;</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">&quot;origin&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
-            <span class="s2">&quot;fiveElementsClass&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">five_elements_class</span><span class="p">,</span>
-            <span class="s2">&quot;palaces&quot;</span><span class="p">:</span> <span class="n">palaces</span><span class="p">,</span>
+            <span class="s2">"gender"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">gender</span><span class="p">,</span>
+            <span class="s2">"solarDate"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">solar_date</span><span class="p">,</span>
+            <span class="s2">"lunarDate"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">lunar_date</span><span class="p">,</span>
+            <span class="s2">"chineseDate"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">chinese_date</span><span class="p">,</span>
+            <span class="s2">"time"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
+            <span class="s2">"timeRange"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_range</span><span class="p">,</span>
+            <span class="s2">"sign"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">sign</span><span class="p">,</span>
+            <span class="s2">"zodiac"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">zodiac</span><span class="p">,</span>
+            <span class="s2">"earthlyBranchOfSoulPalace"</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">earthly_branch_of_soul_palace</span><span class="p">),</span>
+            <span class="s2">"earthlyBranchOfBodyPalace"</span><span class="p">:</span> <span class="n">tr_branch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">earthly_branch_of_body_palace</span><span class="p">),</span>
+            <span class="s2">"soul"</span><span class="p">:</span> <span class="n">Star</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">soul</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"major"</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"origin"</span><span class="p">)</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
+            <span class="s2">"body"</span><span class="p">:</span> <span class="n">Star</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"major"</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="s2">"origin"</span><span class="p">)</span><span class="o">.</span><span class="n">translate_name</span><span class="p">(</span><span class="n">lang</span><span class="p">),</span>
+            <span class="s2">"fiveElementsClass"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">five_elements_class</span><span class="p">,</span>
+            <span class="s2">"palaces"</span><span class="p">:</span> <span class="n">palaces</span><span class="p">,</span>
         <span class="p">}</span></div>
 </div>
 

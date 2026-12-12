@@ -83,11 +83,11 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">astro</span>
 
 <span class="n">chart</span> <span class="o">=</span> <span class="n">astro</span><span class="o">.</span><span class="n">by_solar</span><span class="p">(</span>
-    <span class="n">solar_date</span><span class="o">=</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span>  <span class="c1"># Date string (YYYY-M-D or YYYY-MM-DD)</span>
+    <span class="n">solar_date</span><span class="o">=</span><span class="s1">'2000-8-16'</span><span class="p">,</span>  <span class="c1"># Date string (YYYY-M-D or YYYY-MM-DD)</span>
     <span class="n">time_index</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>            <span class="c1"># Time index (0-12)</span>
-    <span class="n">gender</span><span class="o">=</span><span class="s1">&#39;男&#39;</span><span class="p">,</span>             <span class="c1"># Gender (&#39;男&#39; or &#39;女&#39;)</span>
+    <span class="n">gender</span><span class="o">=</span><span class="s1">'男'</span><span class="p">,</span>             <span class="c1"># Gender ('男' or '女')</span>
     <span class="n">fix_leap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>           <span class="c1"># Fix leap month (default: True)</span>
-    <span class="n">language</span><span class="o">=</span><span class="s1">&#39;zh-CN&#39;</span>         <span class="c1"># Output language (default: &#39;zh-CN&#39;)</span>
+    <span class="n">language</span><span class="o">=</span><span class="s1">'zh-CN'</span>         <span class="c1"># Output language (default: 'zh-CN')</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -159,12 +159,12 @@
 <h3><code class="docutils literal notranslate"><span class="pre">astro.by_lunar()</span></code><a class="headerlink" href="#astro-by-lunar" title="Link to this heading"></a></h3>
 <p>Create an astrolabe from a lunar (Chinese) date.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span> <span class="o">=</span> <span class="n">astro</span><span class="o">.</span><span class="n">by_lunar</span><span class="p">(</span>
-    <span class="n">lunar_date</span><span class="o">=</span><span class="s1">&#39;2000-7-17&#39;</span><span class="p">,</span>  <span class="c1"># Lunar date string</span>
+    <span class="n">lunar_date</span><span class="o">=</span><span class="s1">'2000-7-17'</span><span class="p">,</span>  <span class="c1"># Lunar date string</span>
     <span class="n">time_index</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-    <span class="n">gender</span><span class="o">=</span><span class="s1">&#39;男&#39;</span><span class="p">,</span>
+    <span class="n">gender</span><span class="o">=</span><span class="s1">'男'</span><span class="p">,</span>
     <span class="n">is_leap_month</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>     <span class="c1"># Is leap month (default: False)</span>
     <span class="n">fix_leap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">language</span><span class="o">=</span><span class="s1">&#39;zh-CN&#39;</span>
+    <span class="n">language</span><span class="o">=</span><span class="s1">'zh-CN'</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -226,19 +226,19 @@
 <span class="n">palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># By English name</span>
-<span class="n">palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">&#39;soulPalace&#39;</span><span class="p">)</span>
+<span class="n">palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">'soulPalace'</span><span class="p">)</span>
 
 <span class="c1"># By Chinese name</span>
-<span class="n">palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">&#39;命宫&#39;</span><span class="p">)</span>
+<span class="n">palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">'命宫'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="star-star-name">
 <h4><code class="docutils literal notranslate"><span class="pre">star(star_name)</span></code><a class="headerlink" href="#star-star-name" title="Link to this heading"></a></h4>
 <p>Find a star by name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">&#39;ziweiMaj&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">'ziweiMaj'</span><span class="p">)</span>
 <span class="c1"># or</span>
-<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">&#39;紫微&#39;</span><span class="p">)</span>
+<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">'紫微'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -267,7 +267,7 @@
 <section id="horoscope-solar-date-time-index-0">
 <h4><code class="docutils literal notranslate"><span class="pre">horoscope(solar_date,</span> <span class="pre">time_index=0)</span></code><a class="headerlink" href="#horoscope-solar-date-time-index-0" title="Link to this heading"></a></h4>
 <p>Get horoscope for a specific date.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">horoscope</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">horoscope</span><span class="p">(</span><span class="s1">&#39;2024-1-1&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">horoscope</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">horoscope</span><span class="p">(</span><span class="s1">'2024-1-1'</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">horoscope</span><span class="o">.</span><span class="n">decadal</span><span class="p">)</span>  <span class="c1"># 大限</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">horoscope</span><span class="o">.</span><span class="n">yearly</span><span class="p">)</span>   <span class="c1"># 流年</span>
 </pre></div>
@@ -282,22 +282,22 @@
 <section id="has-stars">
 <h4><code class="docutils literal notranslate"><span class="pre">has(stars)</span></code><a class="headerlink" href="#has-stars" title="Link to this heading"></a></h4>
 <p>Check if palace contains all specified stars.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has</span><span class="p">([</span><span class="s1">&#39;ziweiMaj&#39;</span><span class="p">,</span> <span class="s1">&#39;tianfuMaj&#39;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has</span><span class="p">([</span><span class="s1">'ziweiMaj'</span><span class="p">,</span> <span class="s1">'tianfuMaj'</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
 <section id="has-one-of-stars">
 <h4><code class="docutils literal notranslate"><span class="pre">has_one_of(stars)</span></code><a class="headerlink" href="#has-one-of-stars" title="Link to this heading"></a></h4>
 <p>Check if palace contains any of the specified stars.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has_one_of</span><span class="p">([</span><span class="s1">&#39;ziweiMaj&#39;</span><span class="p">,</span> <span class="s1">&#39;tianfuMaj&#39;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has_one_of</span><span class="p">([</span><span class="s1">'ziweiMaj'</span><span class="p">,</span> <span class="s1">'tianfuMaj'</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
 <section id="has-mutagen-mutagen">
 <h4><code class="docutils literal notranslate"><span class="pre">has_mutagen(mutagen)</span></code><a class="headerlink" href="#has-mutagen-mutagen" title="Link to this heading"></a></h4>
 <p>Check if palace has a star with the specified mutagen.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has_mutagen</span><span class="p">(</span><span class="s1">&#39;禄&#39;</span><span class="p">)</span>  <span class="c1"># 化禄</span>
-<span class="n">palace</span><span class="o">.</span><span class="n">has_mutagen</span><span class="p">(</span><span class="s1">&#39;忌&#39;</span><span class="p">)</span>  <span class="c1"># 化忌</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">palace</span><span class="o">.</span><span class="n">has_mutagen</span><span class="p">(</span><span class="s1">'禄'</span><span class="p">)</span>  <span class="c1"># 化禄</span>
+<span class="n">palace</span><span class="o">.</span><span class="n">has_mutagen</span><span class="p">(</span><span class="s1">'忌'</span><span class="p">)</span>  <span class="c1"># 化忌</span>
 </pre></div>
 </div>
 </section>
@@ -305,7 +305,7 @@
 <h4><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code><a class="headerlink" href="#is-empty" title="Link to this heading"></a></h4>
 <p>Check if palace has no major stars.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">palace</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Empty palace&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Empty palace"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -355,7 +355,7 @@
 <h4><code class="docutils literal notranslate"><span class="pre">is_bright()</span></code><a class="headerlink" href="#is-bright" title="Link to this heading"></a></h4>
 <p>Check if star has good brightness (庙/旺).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">is_bright</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Star is bright&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Star is bright"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

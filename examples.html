@@ -113,30 +113,30 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
 <span class="c1"># 创建星盘</span>
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 打印基本信息</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== 基本信息 ===&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;性别: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;阳历: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;农历: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">lunar_date</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;四柱: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">chinese_date</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;生肖: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2"> | 星座: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">sign</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;五行局: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"=== 基本信息 ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"性别: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">gender</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"阳历: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">solar_date</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"农历: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">lunar_date</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"四柱: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">chinese_date</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"生肖: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2"> | 星座: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"五行局: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 命宫信息</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== 命宫信息 ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== 命宫信息 ==="</span><span class="p">)</span>
 <span class="n">soul_palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">get_soul_palace</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;命宫: </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;天干地支: </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">heavenly_stem</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">earthly_branch</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"命宫: </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"天干地支: </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">heavenly_stem</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">soul_palace</span><span class="o">.</span><span class="n">earthly_branch</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">主星:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">主星:"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">soul_palace</span><span class="o">.</span><span class="n">major_stars</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - 亮度:</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="si">}</span><span class="s2"> 四化:</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">mutagen</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;无&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - 亮度:</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="si">}</span><span class="s2"> 四化:</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">mutagen</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'无'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">辅星:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">辅星:"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">soul_palace</span><span class="o">.</span><span class="n">minor_stars</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -144,22 +144,22 @@
 <h3>分析星曜组合<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 查找特定星曜</span>
-<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">&#39;紫微&#39;</span><span class="p">)</span>
+<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">'紫微'</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">ziwei</span><span class="p">:</span>
     <span class="n">palace</span> <span class="o">=</span> <span class="n">ziwei</span><span class="o">.</span><span class="n">palace</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;紫微星在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 宫&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"紫微星在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 宫"</span><span class="p">)</span>
 
     <span class="c1"># 检查星曜亮度</span>
-    <span class="k">if</span> <span class="n">ziwei</span><span class="o">.</span><span class="n">with_brightness</span><span class="p">([</span><span class="s1">&#39;庙&#39;</span><span class="p">,</span> <span class="s1">&#39;旺&#39;</span><span class="p">]):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;紫微星庙旺，力量强大&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ziwei</span><span class="o">.</span><span class="n">with_brightness</span><span class="p">([</span><span class="s1">'庙'</span><span class="p">,</span> <span class="s1">'旺'</span><span class="p">]):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"紫微星庙旺，力量强大"</span><span class="p">)</span>
 
     <span class="c1"># 检查三方四正</span>
     <span class="n">surp</span> <span class="o">=</span> <span class="n">ziwei</span><span class="o">.</span><span class="n">surrounded_palaces</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">surp</span><span class="o">.</span><span class="n">have</span><span class="p">(</span><span class="s1">&#39;天府&#39;</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;紫微与天府相对，为最佳格局&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">surp</span><span class="o">.</span><span class="n">have</span><span class="p">(</span><span class="s1">'天府'</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"紫微与天府相对，为最佳格局"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -171,16 +171,16 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
 <span class="n">birth_data</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;1995-3-15&#39;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;女&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;1988-12-1&#39;</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'1995-3-15'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'女'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'1988-12-1'</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="n">charts</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">date</span><span class="p">,</span> <span class="n">time_idx</span><span class="p">,</span> <span class="n">gender</span> <span class="ow">in</span> <span class="n">birth_data</span><span class="p">:</span>
     <span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="n">date</span><span class="p">,</span> <span class="n">time_idx</span><span class="p">,</span> <span class="n">gender</span><span class="p">)</span>
     <span class="n">charts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chart</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gender</span><span class="si">}</span><span class="s2">命 - 五行局: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gender</span><span class="si">}</span><span class="s2">命 - 五行局: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">five_elements_class</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -191,21 +191,21 @@
 <h3>分析大限流年<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 分析25岁的运限</span>
 <span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
 <span class="n">horoscope</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">horoscope</span><span class="p">(</span><span class="n">age</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2">岁运限 ===&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;大限宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">decadal</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;流年宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">yearly</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;流月宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">monthly</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"=== </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2">岁运限 ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"大限宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">decadal</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"流年宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">yearly</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"流月宫位: </span><span class="si">{</span><span class="n">horoscope</span><span class="o">.</span><span class="n">monthly</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 查看流年四化</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">流年四化:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">流年四化:"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">star_name</span> <span class="ow">in</span> <span class="n">horoscope</span><span class="o">.</span><span class="n">yearly</span><span class="o">.</span><span class="n">mutagen</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">star_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">star_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -216,22 +216,22 @@
 <h3>切换语言<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 中文（默认）</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;中文: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"中文: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 英文</span>
-<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">&#39;en-US&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;English: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">'en-US'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"English: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 日文</span>
-<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">&#39;ja-JP&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;日本語: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">'ja-JP'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"日本語: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 繁体中文</span>
-<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">&#39;zh-TW&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;繁體: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s1">'zh-TW'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"繁體: </span><span class="si">{</span><span class="n">chart</span><span class="o">.</span><span class="n">zodiac</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -242,21 +242,21 @@
 <h3>自定义查询<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 查找所有庙旺的主星</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 庙旺主星 ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 庙旺主星 ==="</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">palaces</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="o">.</span><span class="n">major_stars</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">with_brightness</span><span class="p">([</span><span class="s1">&#39;庙&#39;</span><span class="p">,</span> <span class="s1">&#39;旺&#39;</span><span class="p">]):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">with_brightness</span><span class="p">([</span><span class="s1">'庙'</span><span class="p">,</span> <span class="s1">'旺'</span><span class="p">]):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">brightness</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 查找所有化禄星</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== 化禄星 ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== 化禄星 ==="</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">palaces</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="o">.</span><span class="n">major_stars</span> <span class="o">+</span> <span class="n">palace</span><span class="o">.</span><span class="n">minor_stars</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">with_mutagen</span><span class="p">(</span><span class="s1">&#39;禄&#39;</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">with_mutagen</span><span class="p">(</span><span class="s1">'禄'</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 在 </span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -264,17 +264,17 @@
 <h3>空宫检查<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 查找空宫</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 空宫 ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 空宫 ==="</span><span class="p">)</span>
 <span class="n">empty_palaces</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">get_empty_palaces</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="n">empty_palaces</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 是空宫&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">palace</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> 是空宫"</span><span class="p">)</span>
 
 <span class="c1"># 检查特定宫位是否为空</span>
-<span class="k">if</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">&#39;财帛宫&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;财帛宫为空宫&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">chart</span><span class="o">.</span><span class="n">palace</span><span class="p">(</span><span class="s1">'财帛宫'</span><span class="p">)</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"财帛宫为空宫"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -287,15 +287,15 @@
 
 <span class="k">try</span><span class="p">:</span>
     <span class="c1"># 无效日期</span>
-    <span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-13-32&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+    <span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-13-32'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;日期错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"日期错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="c1"># 无效时辰</span>
-    <span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+    <span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;时辰错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"时辰错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

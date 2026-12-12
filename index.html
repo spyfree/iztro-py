@@ -147,16 +147,16 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iztro_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_solar</span>
 
 <span class="c1"># 通过阳历日期获取星盘</span>
-<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">&#39;2000-8-16&#39;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;男&#39;</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">by_solar</span><span class="p">(</span><span class="s1">'2000-8-16'</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">'男'</span><span class="p">)</span>
 
 <span class="c1"># 获取命宫</span>
 <span class="n">soul_palace</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">get_soul_palace</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">soul_palace</span><span class="p">)</span>
 
 <span class="c1"># 查询紫微星</span>
-<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">&#39;紫微&#39;</span><span class="p">)</span>
+<span class="n">ziwei</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="s1">'紫微'</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">ziwei</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;紫微星在 </span><span class="si">{</span><span class="n">ziwei</span><span class="o">.</span><span class="n">palace</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"紫微星在 </span><span class="si">{</span><span class="n">ziwei</span><span class="o">.</span><span class="n">palace</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

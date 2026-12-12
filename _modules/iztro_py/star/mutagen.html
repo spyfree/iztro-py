@@ -73,11 +73,11 @@
            <div itemprop="articleBody">
              
   <h1>Source code for iztro_py.star.mutagen</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Mutagen (四化) calculation for iztro-py</span>
 
 <span class="sd">Functions for calculating and applying mutagen transformations to stars.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 
@@ -88,7 +88,7 @@
 <div class="viewcode-block" id="apply_mutagen_to_palaces">
 <a class="viewcode-back" href="../../../api/star.html#iztro_py.star.mutagen.apply_mutagen_to_palaces">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">apply_mutagen_to_palaces</span><span class="p">(</span><span class="n">palaces</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    为所有宫位中的星曜添加四化属性</span>
 
 <span class="sd">    根据生年天干，为相应的星曜标注四化（禄、权、科、忌）</span>
@@ -99,17 +99,17 @@
 
 <span class="sd">    Note:</span>
 <span class="sd">        直接修改palaces列表，不返回值</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># 遍历所有宫位</span>
     <span class="k">for</span> <span class="n">palace</span> <span class="ow">in</span> <span class="n">palaces</span><span class="p">:</span>
         <span class="c1"># 检查主星</span>
-        <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="p">[</span><span class="s2">&quot;major_stars&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="p">[</span><span class="s2">"major_stars"</span><span class="p">]:</span>
             <span class="n">mutagen_type</span> <span class="o">=</span> <span class="n">get_mutagen_type</span><span class="p">(</span><span class="n">year_stem</span><span class="p">,</span> <span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">mutagen_type</span><span class="p">:</span>
                 <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span> <span class="o">=</span> <span class="n">mutagen_type</span>
 
         <span class="c1"># 检查辅星</span>
-        <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="p">[</span><span class="s2">&quot;minor_stars&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="p">[</span><span class="s2">"minor_stars"</span><span class="p">]:</span>
             <span class="n">mutagen_type</span> <span class="o">=</span> <span class="n">get_mutagen_type</span><span class="p">(</span><span class="n">year_stem</span><span class="p">,</span> <span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">mutagen_type</span><span class="p">:</span>
                 <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span> <span class="o">=</span> <span class="n">mutagen_type</span></div>
@@ -119,7 +119,7 @@
 <div class="viewcode-block" id="get_mutagen_stars">
 <a class="viewcode-back" href="../../../api/star.html#iztro_py.star.mutagen.get_mutagen_stars">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_mutagen_stars</span><span class="p">(</span><span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Mutagen</span><span class="p">,</span> <span class="n">StarName</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取指定年干的四化星配置</span>
 
 <span class="sd">    Args:</span>
@@ -127,9 +127,9 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        四化类型到星曜名称的映射字典</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mutagen_stars</span> <span class="o">=</span> <span class="n">get_mutagen</span><span class="p">(</span><span class="n">year_stem</span><span class="p">)</span>
-    <span class="n">mutagen_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Mutagen</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;禄&quot;</span><span class="p">,</span> <span class="s2">&quot;权&quot;</span><span class="p">,</span> <span class="s2">&quot;科&quot;</span><span class="p">,</span> <span class="s2">&quot;忌&quot;</span><span class="p">]</span>
+    <span class="n">mutagen_types</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Mutagen</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"禄"</span><span class="p">,</span> <span class="s2">"权"</span><span class="p">,</span> <span class="s2">"科"</span><span class="p">,</span> <span class="s2">"忌"</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="p">{</span><span class="n">mutagen_types</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">mutagen_stars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)}</span></div>
 
@@ -138,7 +138,7 @@
 <div class="viewcode-block" id="has_mutagen">
 <a class="viewcode-back" href="../../../api/star.html#iztro_py.star.mutagen.has_mutagen">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_mutagen</span><span class="p">(</span><span class="n">star_name</span><span class="p">:</span> <span class="n">StarName</span><span class="p">,</span> <span class="n">year_stem</span><span class="p">:</span> <span class="n">HeavenlyStemName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mutagen</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    判断指定星曜在指定年干下是否有四化</span>
 
 <span class="sd">    Args:</span>
@@ -147,7 +147,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        四化类型，如果没有则返回None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">get_mutagen_type</span><span class="p">(</span><span class="n">year_stem</span><span class="p">,</span> <span class="n">star_name</span><span class="p">)</span></div>
 
 
@@ -155,7 +155,7 @@
 <div class="viewcode-block" id="get_palace_mutagens">
 <a class="viewcode-back" href="../../../api/star.html#iztro_py.star.mutagen.get_palace_mutagens">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_palace_mutagens</span><span class="p">(</span><span class="n">palace</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">StarName</span><span class="p">,</span> <span class="n">Mutagen</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    获取宫位中所有带四化的星曜</span>
 
 <span class="sd">    Args:</span>
@@ -163,10 +163,10 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        [(星曜名称, 四化类型), ...] 列表</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mutagen_stars</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">StarName</span><span class="p">,</span> <span class="n">Mutagen</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
 
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;major_stars&quot;</span><span class="p">,</span> <span class="s2">&quot;minor_stars&quot;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"major_stars"</span><span class="p">,</span> <span class="s2">"minor_stars"</span><span class="p">):</span>
         <span class="n">mutagen_stars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
             <span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span><span class="p">)</span> <span class="k">for</span> <span class="n">star</span> <span class="ow">in</span> <span class="n">palace</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">star</span><span class="o">.</span><span class="n">mutagen</span>
         <span class="p">)</span>
@@ -178,7 +178,7 @@
 <div class="viewcode-block" id="has_mutagen_in_palace">
 <a class="viewcode-back" href="../../../api/star.html#iztro_py.star.mutagen.has_mutagen_in_palace">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_mutagen_in_palace</span><span class="p">(</span><span class="n">palace</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">mutagen_type</span><span class="p">:</span> <span class="n">Mutagen</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    判断宫位是否包含指定类型的四化</span>
 
 <span class="sd">    Args:</span>
@@ -187,7 +187,7 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        是否包含</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mutagen_stars</span> <span class="o">=</span> <span class="n">get_palace_mutagens</span><span class="p">(</span><span class="n">palace</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">m</span> <span class="o">==</span> <span class="n">mutagen_type</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mutagen_stars</span><span class="p">)</span></div>
 
