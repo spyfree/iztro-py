@@ -4,6 +4,7 @@ Main API for iztro-py
 Provides high-level functions for creating astrolabes.
 """
 
+from contextvars import copy_context
 from typing import List
 
 from iztro_py.astro.functional_astrolabe import FunctionalAstrolabe
@@ -72,11 +73,16 @@ def by_solar(
         >>> print(chart.get_soul_palace())
         >>> print(chart.star('紫微'))
     """
-    # 设置语言
+    # 部分星曜在构造时翻译。让整次构造使用本盘语言，异常退出也不影响调用者。
+    return copy_context().run(_build_chart, solar_date, time_index, gender, fix_leap, language)
+
+
+def _build_chart(
+    solar_date: str, time_index: int, gender: GenderName, fix_leap: bool, language: Language
+) -> FunctionalAstrolabe:
     from iztro_py.i18n import set_language
 
     set_language(language)
-
     # 1. 解析阳历日期
     year, month, day = parse_solar_date(solar_date)
 

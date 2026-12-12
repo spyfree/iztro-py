@@ -11,10 +11,11 @@
 - vi-VN: Tiếng Việt
 """
 
+from contextvars import ContextVar
 from typing import Any, Dict, Optional
 
 # 当前语言设置
-_current_language = "zh-CN"
+_current_language = ContextVar("iztro_language", default="zh-CN")
 
 # 支持的语言
 SUPPORTED_LANGUAGES = ["zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR", "vi-VN"]
@@ -89,8 +90,6 @@ def set_language(lang: str) -> None:
         lang: 语言代码，支持 'zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR', 'vi-VN'
               不支持的语言将降级为 'zh-CN'
     """
-    global _current_language
-
     # 如果语言不支持，降级到中文，但不报错
     if lang not in SUPPORTED_LANGUAGES:
         import warnings
@@ -103,7 +102,7 @@ def set_language(lang: str) -> None:
         )
         lang = "zh-CN"
 
-    _current_language = lang
+    _current_language.set(lang)
     _load_locale(lang)
 
 
@@ -114,7 +113,7 @@ def get_language() -> str:
     Returns:
         当前语言代码
     """
-    return _current_language
+    return _current_language.get()
 
 
 def _load_locale(lang: str) -> None:
@@ -167,7 +166,7 @@ def t(key: str, lang: Optional[str] = None) -> str:
     Returns:
         翻译后的文本
     """
-    target_lang = lang or _current_language
+    target_lang = lang or get_language()
 
     # 确保语言资源已加载
     if target_lang not in _locales:

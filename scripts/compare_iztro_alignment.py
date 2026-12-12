@@ -20,8 +20,10 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
@@ -517,6 +519,22 @@ def _diff(prefix: str, left: Any, right: Any) -> List[str]:
 def main(selected_labels: Sequence[str] | None = None) -> int:
     selected = set(selected_labels or [])
     cases = [case for case in CASES if not selected or case["label"] in selected]
+
+    # Opt-in reproducible sweep. Keep the small default fixture suite fast.
+    count = int(os.environ.get("IZTRO_RANDOM_CASES", "0"))
+    rng = random.Random(20261212)
+    for index in range(count):
+        birthday = date(1920, 1, 1) + timedelta(days=rng.randrange(36524))
+        period = rng.randrange(13)
+        cases.append(
+            {
+                "label": f"seed-20261212-{index}",
+                "solar_date": birthday.isoformat(),
+                "time_index": period,
+                "source_time": f"{min(23, period * 2):02d}:00",
+                "gender": rng.choice(["男", "女"]),
+            }
+        )
 
     summary = []
     blocking_failure = False

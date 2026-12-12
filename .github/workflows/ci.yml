@@ -40,6 +40,7 @@ jobs:
         # Turns "JS reference unavailable" from a skip into a hard failure, so
         # the alignment suite can never silently stop running in CI.
         IZTRO_REQUIRE_JS_REFERENCE: '1'
+        IZTRO_RANDOM_CASES: ${{ matrix.python-version == '3.11' && '24' || '0' }}
       run: |
         pytest -v --cov=src/iztro_py --cov-report=xml --cov-report=term
 

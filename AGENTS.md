@@ -15,7 +15,7 @@
 - Coverage: `pytest --cov=src/iztro_py --cov-report=term-missing`
 - JS parity diff: `python scripts/compare_iztro_alignment.py` — the reference package
   (`iztro@2.5.8`) is auto-discovered from `/tmp/iztro-2.5.8/node_modules/iztro` or the repo's
-  tracked `node_modules/iztro`; override with `IZTRO_JS_PACKAGE=<dir>`.
+  local `node_modules/iztro`; override with `IZTRO_JS_PACKAGE=<dir>`.
   Fresh setup if neither exists: `npm install --prefix /tmp/iztro-2.5.8 iztro@2.5.8`
 - Lint: `ruff check .` (auto-fix: `ruff --fix .`)
 - Format: `python -m black src tests`
@@ -50,4 +50,4 @@
 - Keep public API stable; discuss breaking changes via an issue before opening a PR.
 - Keep formatter changes compatible with the Python 3.8 test matrix. `black>=24.10.0` drops Python 3.8 runtime support, so if CI still installs `.[dev]` in the test jobs, stay on a `black` release that supports `py38` or split tool dependencies by job.
 - Calendar conventions are pinned to iztro@2.5.8 defaults (year/month pillars split at 农历正月初一, not 立春; 晚子时 day pillar rolls forward; 虚岁 from lunar-year difference; brightness tables mirror iztro `STARS_INFO`). See "Important Algorithms" in `CLAUDE.md`. Any change to `utils/calendar.py`, `astro/horoscope.py`, or `data/brightness.py` must re-run the JS parity diff.
-- The repo intentionally tracks `node_modules/` (the iztro JS reference used by parity tooling). Keep it pinned to the version in `package.json`; upgrade it together with `EXPECTED_JS_VERSION` in `scripts/compare_iztro_alignment.py` and `tests/test_alignment_core.py`.
+- Run `npm ci` to install the locked JS reference locally. Keep it pinned to the version in `package.json`; upgrade it together with `EXPECTED_JS_VERSION` in `scripts/compare_iztro_alignment.py` and `tests/test_alignment_core.py`.

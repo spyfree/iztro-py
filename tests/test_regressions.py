@@ -295,6 +295,18 @@ class TestPerChartLanguage:
         finally:
             i18n.set_language(previous)
 
+    def test_creating_charts_preserves_default_language(self):
+        import iztro_py.i18n as i18n
+
+        previous = i18n.get_language()
+        try:
+            i18n.set_language("ko-KR")
+            astro.by_solar("2000-8-16", 6, "男", language="en-US")
+            astro.by_lunar("2000-7-17", 6, "男", language="zh-TW")
+            assert i18n.get_language() == "ko-KR"
+        finally:
+            i18n.set_language(previous)
+
     def test_explicit_lang_argument_still_wins(self):
         chart = astro.by_solar("2000-8-16", 6, "男", language="en-US")
         assert chart.get_soul_palace().translate_name("zh-CN") == "命宫"
